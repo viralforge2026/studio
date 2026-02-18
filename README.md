@@ -10,15 +10,17 @@ Bienvenue dans ViralForge, votre studio de création assisté par IA pour TikTok
 - **Profil Statistique** : Analyses basées sur vos vraies données.
 
 ## Configuration TikTok API
-Pour lier votre compte, utilisez les URLs suivantes dans votre console développeur :
-- **Redirect URL** : `https://[votre-domaine]/api/auth/tiktok/callback`
-- **Terms of Service URL** : `https://[votre-domaine]/terms`
-- **Privacy Policy URL** : `https://[votre-domaine]/privacy`
+Utilisez les URLs suivantes dans votre console développeur TikTok (basées sur votre projet Firebase `studio-281106854-daf96`) :
+
+- **Redirect URL** : `https://studio-281106854-daf96.web.app/api/auth/tiktok/callback`
+- **Terms of Service URL** : `https://studio-281106854-daf96.web.app/terms`
+- **Privacy Policy URL** : `https://studio-281106854-daf96.web.app/privacy`
+- **Web/Desktop URL** : `https://studio-281106854-daf96.web.app/`
 
 ## Plateforme
-ViralForge est une **Web App Responsive**. Elle fonctionne sur :
+ViralForge est une **Web App Responsive (PWA)**. Elle est nativement compatible avec :
 - **Navigateurs Web** (Chrome, Safari, Edge)
 - **iOS** (via Safari)
 - **Android** (via Chrome)
 
-L'interface s'adapte automatiquement à la taille de votre écran pour une expérience optimale sur mobile et tablette.
+L'interface s'adapte automatiquement pour offrir une expérience optimale sur mobile et tablette sans installation requise via les stores.
