@@ -7,6 +7,7 @@ Bienvenue dans ViralForge, votre studio de création assisté par IA pour TikTok
 - **Framework** : Next.js 15 (App Router).
 - **Base de données** : Firebase Firestore.
 - **Authentification** : Firebase Auth.
+- **Hosting** : Firebase App Hosting (configuré).
 - **Project ID** : `studio-281106854-daf96`
 
 ## Configuration TikTok Developer
@@ -24,3 +25,10 @@ ViralForge est une **Web App Responsive (PWA)**. Elle est nativement compatible 
 - **Android** (via Chrome)
 
 L'interface s'adapte automatiquement pour offrir une expérience optimale sans installation requise via l'App Store ou le Play Store.
+
+## Déploiement
+L'application est configurée pour **Firebase App Hosting**. Pour déployer manuellement :
+1. Assurez-vous d'être connecté : `firebase login`
+2. Sélectionnez le projet : `firebase use studio-281106854-daf96`
+3. Lancez le build : `npm run build`
+4. Déployez : `firebase deploy --only hosting`
