@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -16,21 +17,23 @@ import {
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/firebase";
-
-export const navItems = [
-  { icon: Home, label: "Accueil", href: "/" },
-  { icon: Lightbulb, label: "Idées", href: "/ideas" },
-  { icon: ScrollText, label: "Scripts", href: "/scripts" },
-  { icon: TrendingUp, label: "Trends", href: "/trends" },
-  { icon: ShoppingBag, label: "Shop", href: "/shop" },
-  { icon: BarChart3, label: "Dashboard", href: "/dashboard" },
-  { icon: Link2, label: "Profil TikTok", href: "/connect" },
-];
+import { useLanguage } from "@/components/LanguageContext";
 
 export function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const auth = useAuth();
+  const { t } = useLanguage();
+
+  const navItems = [
+    { icon: Home, label: t.nav.home, href: "/" },
+    { icon: Lightbulb, label: t.nav.ideas, href: "/ideas" },
+    { icon: ScrollText, label: t.nav.scripts, href: "/scripts" },
+    { icon: TrendingUp, label: t.nav.trends, href: "/trends" },
+    { icon: ShoppingBag, label: t.nav.shop, href: "/shop" },
+    { icon: BarChart3, label: t.nav.dashboard, href: "/dashboard" },
+    { icon: Link2, label: t.nav.profile, href: "/connect" },
+  ];
 
   const handleLogout = async () => {
     if (auth) {
@@ -78,7 +81,7 @@ export function Sidebar() {
           onClick={handleLogout}
         >
           <LogOut className="w-5 h-5" />
-          Déconnexion
+          {t.nav.logout}
         </Button>
       </div>
     </div>

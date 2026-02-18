@@ -16,29 +16,11 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-
-const NICHES = [
-  "Beauté & Soins",
-  "Gaming",
-  "Tech & Gadgets",
-  "Cuisine & Recettes",
-  "Mode & Lifestyle",
-  "Fitness & Sport",
-  "Voyage & Aventure",
-  "Business & Entrepreneuriat",
-  "Humour & Divertissement",
-  "Éducation & Apprentissage"
-];
-
-const GOALS = [
-  "Faire un maximum de vues",
-  "Générer des likes et commentaires",
-  "Gagner des abonnés",
-  "Vendre sur TikTok Shop",
-  "Développer ma marque personnelle"
-];
+import { useLanguage } from "@/components/LanguageContext";
+import { NICHES, GOALS } from "@/lib/translations";
 
 export default function IdeasPage() {
+  const { language, t } = useLanguage();
   const [niche, setNiche] = useState("");
   const [objective, setObjective] = useState("");
   const [loading, setLoading] = useState(false);
@@ -61,11 +43,11 @@ export default function IdeasPage() {
     <div className="space-y-10">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-headline font-bold">Générateur d'Idées Virales</h1>
-          <p className="text-muted-foreground">Ne manquez plus jamais d'inspiration. L'IA trouve votre prochain buzz.</p>
+          <h1 className="text-3xl font-headline font-bold">{t.ideas.title}</h1>
+          <p className="text-muted-foreground">{t.ideas.desc}</p>
         </div>
         <Button variant="outline" className="gap-2 rounded-xl">
-          <History className="w-4 h-4" /> Historique
+          <History className="w-4 h-4" /> {t.common.history}
         </Button>
       </div>
 
@@ -74,33 +56,32 @@ export default function IdeasPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-primary" />
-              Configuration
+              {t.ideas.config}
             </CardTitle>
-            <CardDescription>Choisissez votre domaine et votre but.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="niche">Votre Niche</Label>
+              <Label htmlFor="niche">{t.common.niche}</Label>
               <Select onValueChange={setNiche} value={niche}>
                 <SelectTrigger className="rounded-xl h-12 bg-muted/50 border-white/5">
-                  <SelectValue placeholder="Sélectionnez une niche" />
+                  <SelectValue placeholder={t.common.selectNiche} />
                 </SelectTrigger>
                 <SelectContent>
                   {NICHES.map((n) => (
-                    <SelectItem key={n} value={n}>{n}</SelectItem>
+                    <SelectItem key={n.EN} value={n.EN}>{n[language]}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="objective">Objectif de la vidéo</Label>
+              <Label htmlFor="objective">{t.common.goal}</Label>
               <Select onValueChange={setObjective} value={objective}>
                 <SelectTrigger className="rounded-xl h-12 bg-muted/50 border-white/5">
-                  <SelectValue placeholder="Quel est votre but ?" />
+                  <SelectValue placeholder={t.common.selectGoal} />
                 </SelectTrigger>
                 <SelectContent>
                   {GOALS.map((g) => (
-                    <SelectItem key={g} value={g}>{g}</SelectItem>
+                    <SelectItem key={g.EN} value={g.EN}>{g[language]}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
@@ -111,7 +92,7 @@ export default function IdeasPage() {
               disabled={loading || !niche || !objective}
             >
               {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Lightbulb className="w-5 h-5" />}
-              Générer des Idées
+              {t.common.generate}
             </Button>
           </CardContent>
         </Card>
@@ -123,8 +104,8 @@ export default function IdeasPage() {
                 <Sparkles className="w-12 h-12 text-muted-foreground opacity-20" />
               </div>
               <div className="max-w-xs space-y-2">
-                <h3 className="font-headline font-bold text-xl">Prêt à briller ?</h3>
-                <p className="text-muted-foreground">Remplissez le formulaire à gauche pour générer des concepts sur mesure.</p>
+                <h3 className="font-headline font-bold text-xl">{t.ideas.readyTitle}</h3>
+                <p className="text-muted-foreground">{t.ideas.readyDesc}</p>
               </div>
             </div>
           )}
@@ -133,7 +114,11 @@ export default function IdeasPage() {
             <div className="grid grid-cols-1 gap-6">
               {[1, 2, 3].map((i) => (
                 <Card key={i} className="premium-card animate-pulse">
-                  <CardHeader className="h-32 bg-muted/50 rounded-t-2xl" />
+                  <div className="p-6 space-y-4">
+                    <div className="h-6 bg-muted rounded w-3/4" />
+                    <div className="h-4 bg-muted rounded w-full" />
+                    <div className="h-4 bg-muted rounded w-2/3" />
+                  </div>
                 </Card>
               ))}
             </div>
@@ -146,11 +131,11 @@ export default function IdeasPage() {
                   <CardHeader className="pb-2">
                     <div className="flex justify-between items-start">
                       <Badge variant="secondary" className="bg-primary/10 text-primary border-0 font-bold mb-2">
-                        Idée #{index + 1}
+                        #{index + 1}
                       </Badge>
                       <div className="flex items-center gap-1 text-sm font-bold text-yellow-500">
                         <Star className="w-4 h-4 fill-yellow-500" />
-                        {idea.viralityScore}/10 Viralité
+                        {idea.viralityScore}/10 Viral
                       </div>
                     </div>
                     <CardTitle className="text-2xl group-hover:text-primary transition-colors">{idea.title}</CardTitle>
@@ -158,11 +143,11 @@ export default function IdeasPage() {
                   <CardContent className="space-y-4">
                     <p className="text-muted-foreground leading-relaxed">{idea.description}</p>
                     <div className="flex gap-2">
-                      <Button variant="outline" className="rounded-xl h-10 gap-2 border-white/10 hover:border-primary/50">
-                        Copier Description
+                      <Button variant="outline" className="rounded-xl h-10 gap-2 border-white/10" onClick={() => navigator.clipboard.writeText(idea.description)}>
+                        {t.common.copy}
                       </Button>
                       <Button className="rounded-xl h-10 gap-2">
-                        Créer le Script <ArrowRight className="w-4 h-4" />
+                        {t.nav.scripts} <ArrowRight className="w-4 h-4" />
                       </Button>
                     </div>
                   </CardContent>

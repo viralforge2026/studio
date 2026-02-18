@@ -1,6 +1,7 @@
+
 "use client";
 
-import { Bell, Search, Menu, Zap, Globe, LogOut, User as UserIcon, Settings } from "lucide-react";
+import { Bell, Search, Menu, Zap, Globe, LogOut, User as UserIcon, Settings, Home, Lightbulb, ScrollText, TrendingUp, ShoppingBag, BarChart3, Link2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { 
@@ -13,20 +14,20 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { navItems } from "./sidebar";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useState, useEffect } from "react";
 import { useAuth, useUser } from "@/firebase";
+import { useLanguage } from "@/components/LanguageContext";
 
 export function Topbar() {
   const pathname = usePathname();
   const router = useRouter();
   const auth = useAuth();
   const { user } = useUser();
+  const { language, setLanguage, t } = useLanguage();
   const [open, setOpen] = useState(false);
-  const [language, setLanguage] = useState("FR");
 
   useEffect(() => {
     setOpen(false);
@@ -38,6 +39,16 @@ export function Topbar() {
       router.push("/auth");
     }
   };
+
+  const navItems = [
+    { icon: Home, label: t.nav.home, href: "/" },
+    { icon: Lightbulb, label: t.nav.ideas, href: "/ideas" },
+    { icon: ScrollText, label: t.nav.scripts, href: "/scripts" },
+    { icon: TrendingUp, label: t.nav.trends, href: "/trends" },
+    { icon: ShoppingBag, label: t.nav.shop, href: "/shop" },
+    { icon: BarChart3, label: t.nav.dashboard, href: "/dashboard" },
+    { icon: Link2, label: t.nav.profile, href: "/connect" },
+  ];
 
   return (
     <header className="sticky top-0 z-40 w-full glass-morphism px-6 py-4 flex items-center justify-between">
@@ -88,7 +99,7 @@ export function Topbar() {
         <Search className="w-4 h-4 text-muted-foreground" />
         <Input 
           className="border-0 bg-transparent focus-visible:ring-0 placeholder:text-muted-foreground h-10" 
-          placeholder="Rechercher des tendances, scripts..." 
+          placeholder={language === 'FR' ? "Rechercher..." : "Search..."} 
         />
       </div>
 
@@ -103,7 +114,6 @@ export function Topbar() {
           <DropdownMenuContent align="end">
             <DropdownMenuItem onClick={() => setLanguage("FR")}>Français</DropdownMenuItem>
             <DropdownMenuItem onClick={() => setLanguage("EN")}>English</DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setLanguage("ES")}>Español</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
 
@@ -125,19 +135,16 @@ export function Topbar() {
           </DropdownMenuTrigger>
           <DropdownMenuContent className="w-56" align="end">
             <DropdownMenuLabel className="flex flex-col">
-              <span>Mon Compte</span>
-              <span className="text-xs font-normal text-muted-foreground truncate">{user?.email || 'Invité'}</span>
+              <span>{language === 'FR' ? "Mon Compte" : "My Account"}</span>
+              <span className="text-xs font-normal text-muted-foreground truncate">{user?.email || 'Guest'}</span>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="cursor-pointer gap-2">
               <UserIcon className="w-4 h-4" /> Profil
             </DropdownMenuItem>
-            <DropdownMenuItem className="cursor-pointer gap-2">
-              <Settings className="w-4 h-4" /> Paramètres
-            </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="cursor-pointer text-destructive gap-2" onClick={handleSignOut}>
-              <LogOut className="w-4 h-4" /> Déconnexion
+              <LogOut className="w-4 h-4" /> {t.nav.logout}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
