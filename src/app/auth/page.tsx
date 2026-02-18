@@ -10,10 +10,12 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useToast } from "@/hooks/use-toast";
 
 export default function AuthPage() {
   const { auth } = useAuth();
   const { user, isUserLoading } = useUser();
+  const { toast } = useToast();
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -29,21 +31,48 @@ export default function AuthPage() {
     e.preventDefault();
     if (!auth) return;
     setLoading(true);
-    initiateEmailSignIn(auth, email, password);
-    setLoading(false);
+    try {
+      // Manual await for auth to handle errors in UI
+      await initiateEmailSignIn(auth, email, password);
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Erreur de connexion",
+        description: error.message || "Email ou mot de passe incorrect.",
+      });
+      setLoading(false);
+    }
   };
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!auth) return;
     setLoading(true);
-    initiateEmailSignUp(auth, email, password);
-    setLoading(false);
+    try {
+      await initiateEmailSignUp(auth, email, password);
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Erreur d'inscription",
+        description: error.message || "Impossible de créer le compte.",
+      });
+      setLoading(false);
+    }
   };
 
-  const handleGuest = () => {
+  const handleGuest = async () => {
     if (!auth) return;
-    initiateAnonymousSignIn(auth);
+    setLoading(true);
+    try {
+      await initiateAnonymousSignIn(auth);
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Erreur mode invité",
+        description: error.message,
+      });
+      setLoading(false);
+    }
   };
 
   if (isUserLoading) {
@@ -100,9 +129,8 @@ export default function AuthPage() {
                     />
                   </div>
                 </div>
-                <Button className="w-full" type="submit" disabled={loading}>
-                  {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                  Se connecter
+                <Button className="w-full h-12 rounded-xl font-bold" type="submit" disabled={loading}>
+                  {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Se connecter"}
                 </Button>
               </form>
             </TabsContent>
@@ -128,9 +156,8 @@ export default function AuthPage() {
                     required
                   />
                 </div>
-                <Button className="w-full" type="submit" disabled={loading}>
-                  {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                  Créer un compte
+                <Button className="w-full h-12 rounded-xl font-bold" type="submit" disabled={loading}>
+                  {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Créer un compte"}
                 </Button>
               </form>
             </TabsContent>
@@ -144,8 +171,8 @@ export default function AuthPage() {
                 <span className="bg-background px-2 text-muted-foreground">Ou continuer en tant que</span>
               </div>
             </div>
-            <Button variant="outline" className="w-full" onClick={handleGuest}>
-              Invité
+            <Button variant="outline" className="w-full h-12 rounded-xl" onClick={handleGuest} disabled={loading}>
+              Continuer comme Invité
             </Button>
           </div>
         </CardContent>

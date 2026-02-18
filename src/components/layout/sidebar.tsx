@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { 
   Home, 
   Lightbulb, 
@@ -16,19 +16,29 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/firebase";
 
 export const navItems = [
-  { icon: Home, label: "Home", href: "/" },
-  { icon: Lightbulb, label: "Ideas", href: "/ideas" },
+  { icon: Home, label: "Accueil", href: "/" },
+  { icon: Lightbulb, label: "Idées", href: "/ideas" },
   { icon: ScrollText, label: "Scripts", href: "/scripts" },
-  { icon: TrendingUp, label: "Trend Scanner", href: "/trends" },
-  { icon: ShoppingBag, label: "TikTok Shop", href: "/shop" },
+  { icon: TrendingUp, label: "Trends", href: "/trends" },
+  { icon: ShoppingBag, label: "Shop", href: "/shop" },
   { icon: BarChart3, label: "Dashboard", href: "/dashboard" },
-  { icon: Link2, label: "Account", href: "/connect" },
+  { icon: Link2, label: "Profil TikTok", href: "/connect" },
 ];
 
 export function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { auth } = useAuth();
+
+  const handleLogout = async () => {
+    if (auth) {
+      await auth.signOut();
+      router.push("/auth");
+    }
+  };
 
   return (
     <div className="fixed left-0 top-0 h-screen w-64 bg-sidebar border-r border-sidebar-border hidden lg:flex flex-col z-50">
@@ -66,9 +76,10 @@ export function Sidebar() {
         <Button 
           variant="ghost" 
           className="w-full justify-start gap-3 text-muted-foreground hover:text-destructive rounded-xl"
+          onClick={handleLogout}
         >
           <LogOut className="w-5 h-5" />
-          Logout
+          Déconnexion
         </Button>
       </div>
     </div>
