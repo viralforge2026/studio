@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -8,19 +7,16 @@ import {
   ShieldCheck, 
   Zap,
   Info,
-  Loader2,
-  Camera
+  Loader2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useUser } from "@/firebase";
 import { useToast } from "@/hooks/use-toast";
 
 export default function ConnectPage() {
-  const { user } = useUser();
   const { toast } = useToast();
   const [handle, setHandle] = useState("");
   const [saving, setSaving] = useState(false);
@@ -29,7 +25,7 @@ export default function ConnectPage() {
   const handleSave = () => {
     if (!handle) return;
     setSaving(true);
-    // Simulate saving handle to profile (in a real app, this would update Firestore)
+    // Simule la sauvegarde locale pour le prototype
     setTimeout(() => {
       setSaving(false);
       setSaved(true);
@@ -37,7 +33,7 @@ export default function ConnectPage() {
         title: "Profil mis à jour",
         description: `Votre pseudo @${handle} est maintenant lié à votre compte ViralForge.`,
       });
-    }, 1000);
+    }, 800);
   };
 
   return (
@@ -93,7 +89,7 @@ export default function ConnectPage() {
                   disabled={saving || !handle}
                 >
                   {saving ? <Loader2 className="w-5 h-5 animate-spin" /> : <Zap className="w-5 h-5 fill-white" />}
-                  Lier mon compte
+                  Lier mon pseudo
                 </Button>
               )}
             </div>
@@ -105,18 +101,18 @@ export default function ConnectPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-cyan" />
-                Sécurité
+                Sécurité & IA
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-sm text-muted-foreground leading-relaxed">
-                ViralForge utilise uniquement vos données publiques pour l'analyse algorithmique. Nous ne demandons jamais vos identifiants de connexion TikTok.
+                ViralForge utilise vos données publiques (nombre d'abonnés, vues récentes) pour affiner les suggestions de l'IA.
               </p>
               <Alert className="bg-cyan/5 border-cyan/20">
                 <Info className="w-4 h-4 text-cyan" />
-                <AlertTitle className="text-cyan font-bold">Analyse IA</AlertTitle>
+                <AlertTitle className="text-cyan font-bold">Analyse Algorithmique</AlertTitle>
                 <AlertDescription className="text-xs text-cyan/80">
-                  Lier votre pseudo permet à l'IA d'analyser vos vidéos récentes pour comprendre ce qui fonctionne pour vous.
+                  Lier votre pseudo permet à l'IA d'analyser vos vidéos récentes sans jamais avoir accès à votre compte privé.
                 </AlertDescription>
               </Alert>
             </CardContent>

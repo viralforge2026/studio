@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -32,14 +31,18 @@ export default function AuthPage() {
     if (!auth) return;
     setLoading(true);
     try {
-      // Manual await for auth to handle errors in UI
       await initiateEmailSignIn(auth, email, password);
+      toast({
+        title: "Connexion réussie",
+        description: "Bon retour sur ViralForge !",
+      });
     } catch (error: any) {
       toast({
         variant: "destructive",
         title: "Erreur de connexion",
         description: error.message || "Email ou mot de passe incorrect.",
       });
+    } finally {
       setLoading(false);
     }
   };
@@ -50,12 +53,21 @@ export default function AuthPage() {
     setLoading(true);
     try {
       await initiateEmailSignUp(auth, email, password);
+      toast({
+        title: "Compte créé",
+        description: "Bienvenue sur ViralForge !",
+      });
     } catch (error: any) {
+      let message = "Impossible de créer le compte.";
+      if (error.code === 'auth/email-already-in-use') message = "Cet email est déjà utilisé.";
+      if (error.code === 'auth/weak-password') message = "Le mot de passe est trop court (min. 6 caractères).";
+      
       toast({
         variant: "destructive",
         title: "Erreur d'inscription",
-        description: error.message || "Impossible de créer le compte.",
+        description: error.message || message,
       });
+    } finally {
       setLoading(false);
     }
   };
@@ -71,13 +83,14 @@ export default function AuthPage() {
         title: "Erreur mode invité",
         description: error.message,
       });
+    } finally {
       setLoading(false);
     }
   };
 
   if (isUserLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <Loader2 className="w-10 h-10 animate-spin text-primary" />
       </div>
     );
@@ -95,9 +108,9 @@ export default function AuthPage() {
         </CardHeader>
         <CardContent>
           <Tabs defaultValue="login">
-            <TabsList className="grid w-full grid-cols-2 mb-6">
-              <TabsTrigger value="login">Connexion</TabsTrigger>
-              <TabsTrigger value="signup">Inscription</TabsTrigger>
+            <TabsList className="grid w-full grid-cols-2 mb-6 bg-muted p-1 h-12 rounded-xl">
+              <TabsTrigger value="login" className="rounded-lg data-[state=active]:bg-background">Connexion</TabsTrigger>
+              <TabsTrigger value="signup" className="rounded-lg data-[state=active]:bg-background">Inscription</TabsTrigger>
             </TabsList>
             <TabsContent value="login">
               <form onSubmit={handleSignIn} className="space-y-4">
@@ -108,7 +121,7 @@ export default function AuthPage() {
                     <Input 
                       type="email" 
                       placeholder="votre@email.com" 
-                      className="pl-10"
+                      className="pl-10 h-12 rounded-xl bg-muted/50 border-white/5"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
@@ -122,14 +135,14 @@ export default function AuthPage() {
                     <Input 
                       type="password" 
                       placeholder="••••••••" 
-                      className="pl-10"
+                      className="pl-10 h-12 rounded-xl bg-muted/50 border-white/5"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required
                     />
                   </div>
                 </div>
-                <Button className="w-full h-12 rounded-xl font-bold" type="submit" disabled={loading}>
+                <Button className="w-full h-12 rounded-xl font-bold bg-primary hover:bg-primary/90" type="submit" disabled={loading}>
                   {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Se connecter"}
                 </Button>
               </form>
@@ -141,22 +154,24 @@ export default function AuthPage() {
                   <Input 
                     type="email" 
                     placeholder="votre@email.com" 
+                    className="h-12 rounded-xl bg-muted/50 border-white/5"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Mot de passe</Label>
+                  <Label>Mot de passe (min. 6 caractères)</Label>
                   <Input 
                     type="password" 
                     placeholder="••••••••" 
+                    className="h-12 rounded-xl bg-muted/50 border-white/5"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
                   />
                 </div>
-                <Button className="w-full h-12 rounded-xl font-bold" type="submit" disabled={loading}>
+                <Button className="w-full h-12 rounded-xl font-bold bg-primary hover:bg-primary/90" type="submit" disabled={loading}>
                   {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Créer un compte"}
                 </Button>
               </form>
@@ -168,10 +183,10 @@ export default function AuthPage() {
                 <span className="w-full border-t border-muted" />
               </div>
               <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-background px-2 text-muted-foreground">Ou continuer en tant que</span>
+                <span className="bg-background px-2 text-muted-foreground">Ou</span>
               </div>
             </div>
-            <Button variant="outline" className="w-full h-12 rounded-xl" onClick={handleGuest} disabled={loading}>
+            <Button variant="outline" className="w-full h-12 rounded-xl border-white/10 hover:bg-white/5" onClick={handleGuest} disabled={loading}>
               Continuer comme Invité
             </Button>
           </div>
