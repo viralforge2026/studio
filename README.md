@@ -29,15 +29,13 @@ Utilisez ces URLs dans votre console développeur TikTok (remplacez par votre do
 - **Privacy Policy URL** : `https://studio-281106854-daf96.web.app/privacy`
 - **Web/Desktop URL** : `https://studio-281106854-daf96.web.app/`
 
+## Utilisation des Outils Firebase (CLI)
+Les outils Firebase sont inclus dans le projet. Vous pouvez les utiliser via `npx` :
+- `npx firebase login` : Pour vous connecter.
+- `npx firebase deploy` : Pour déployer manuellement (si configuré en classique).
+
 ## Plateforme & Compatibilité
 ViralForge est une **Web App Responsive (PWA)**. Elle est nativement compatible avec :
 - **Navigateurs Web Desktop** (Chrome, Safari, Edge)
 - **iOS** (via Safari ou "Ajouter à l'écran d'accueil")
 - **Android** (via Chrome)
-
-## Déploiement Manuel (CLI)
-Si vous souhaitez déployer depuis votre terminal local :
-1. `firebase login`
-2. `firebase use studio-281106854-daf96`
-3. `npm run build`
-4. `firebase deploy --only hosting`
