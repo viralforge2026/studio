@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Bell, Search, User, Menu } from "lucide-react";
+import { Bell, Search, Menu, Zap } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { 
@@ -13,14 +13,64 @@ import {
   DropdownMenuTrigger 
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { navItems } from "./sidebar";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
+import { useState, useEffect } from "react";
 
 export function Topbar() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  // Close mobile menu on navigation
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
   return (
     <header className="sticky top-0 z-40 w-full glass-morphism px-6 py-4 flex items-center justify-between">
       <div className="lg:hidden flex items-center gap-4">
-        <Button variant="ghost" size="icon">
-          <Menu className="w-6 h-6" />
-        </Button>
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon">
+              <Menu className="w-6 h-6" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left" className="bg-sidebar border-sidebar-border p-0 w-72">
+            <SheetHeader className="p-6 border-b border-sidebar-border text-left">
+              <div className="flex items-center gap-3">
+                <div className="bg-primary p-2 rounded-xl">
+                  <Zap className="w-6 h-6 text-white fill-white" />
+                </div>
+                <SheetTitle className="font-headline text-xl font-bold tracking-tight text-foreground">
+                  ViralForge
+                </SheetTitle>
+              </div>
+            </SheetHeader>
+            <nav className="px-4 py-6 space-y-1">
+              {navItems.map((item) => (
+                <Link key={item.href} href={item.href}>
+                  <span
+                    className={cn(
+                      "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group font-medium",
+                      pathname === item.href
+                        ? "bg-sidebar-accent text-primary"
+                        : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-primary"
+                    )}
+                  >
+                    <item.icon className={cn(
+                      "w-5 h-5 transition-colors",
+                      pathname === item.href ? "text-primary" : "text-muted-foreground group-hover:text-primary"
+                    )} />
+                    {item.label}
+                  </span>
+                </Link>
+              ))}
+            </nav>
+          </SheetContent>
+        </Sheet>
         <span className="font-headline text-lg font-bold">ViralForge</span>
       </div>
 

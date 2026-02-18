@@ -1,3 +1,4 @@
+
 import DashboardLayout from "./(dashboard)/layout";
 import { 
   Zap, 
@@ -67,10 +68,12 @@ export default function Home() {
               From viral ideas to high-retention scripts and Shop optimization. ViralForge is your all-in-one TikTok growth platform.
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
-              <Button size="lg" className="rounded-xl h-14 px-8 text-base gap-2 group">
-                Connect TikTok
-                <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Button>
+              <Link href="/connect">
+                <Button size="lg" className="rounded-xl h-14 px-8 text-base gap-2 group">
+                  Connect TikTok
+                  <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Button>
+              </Link>
               <Button variant="outline" size="lg" className="rounded-xl h-14 px-8 text-base border-white/10 hover:bg-white/5 transition-colors">
                 View Roadmap
               </Button>
@@ -108,7 +111,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Account Summary (Placeholder) */}
+        {/* Account Summary */}
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <Card className="lg:col-span-2 premium-card">
             <CardHeader className="flex flex-row items-center justify-between">
@@ -116,9 +119,11 @@ export default function Home() {
                 <CardTitle>TikTok Performance</CardTitle>
                 <CardDescription>Connect your account to see real-time insights</CardDescription>
               </div>
-              <Button variant="outline" size="sm" className="rounded-lg gap-2">
-                <Plus className="w-4 h-4" /> Connect Account
-              </Button>
+              <Link href="/connect">
+                <Button variant="outline" size="sm" className="rounded-lg gap-2">
+                  <Plus className="w-4 h-4" /> Connect Account
+                </Button>
+              </Link>
             </CardHeader>
             <CardContent className="h-64 flex flex-col items-center justify-center text-center space-y-4">
               <div className="p-4 rounded-full bg-muted">

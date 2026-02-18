@@ -11,14 +11,13 @@ import {
   ShoppingBag, 
   Link2, 
   BarChart3, 
-  Settings,
   LogOut,
   Zap
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
-const navItems = [
+export const navItems = [
   { icon: Home, label: "Home", href: "/" },
   { icon: Lightbulb, label: "Ideas", href: "/ideas" },
   { icon: ScrollText, label: "Scripts", href: "/scripts" },
