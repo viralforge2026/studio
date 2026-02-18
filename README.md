@@ -14,16 +14,6 @@ Utilisez ces URLs pour vos configurations externes (Stripe, TikTok, etc.) :
 
 ---
 
-## 🛠 Configuration Technique
-- **Node.js** : Version 20.x ou supérieure.
-- **Framework** : Next.js 15 (App Router).
-- **Base de données** : Firebase Firestore.
-- **Authentification** : Firebase Auth.
-- **Paiements** : Stripe Integration (via Server Actions).
-- **Project ID** : `studio-281106854-daf96`
-
----
-
 ## 📦 Guide de Déploiement
 
 ### 1. Déploiement des Règles de Sécurité (CLI)
@@ -46,6 +36,16 @@ Pour que les paiements fonctionnent en production, vous devez ajouter vos clés 
 1. Dans la console Firebase, allez dans **App Hosting** > **Paramètres du backend** > **Secrets**.
 2. Ajoutez un secret nommé `STRIPE_SECRET_KEY` avec votre clé API Stripe.
 3. Redémarrez le déploiement pour que les modifications soient prises en compte.
+
+---
+
+## 🛠 Configuration Technique
+- **Node.js** : Version 20.x ou supérieure.
+- **Framework** : Next.js 15 (App Router).
+- **Base de données** : Firebase Firestore.
+- **Authentification** : Firebase Auth.
+- **Paiements** : Stripe Integration (via Server Actions).
+- **Project ID** : `studio-281106854-daf96`
 
 ---
 
