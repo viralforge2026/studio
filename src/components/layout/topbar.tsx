@@ -99,7 +99,7 @@ export function Topbar() {
         <Search className="w-4 h-4 text-muted-foreground" />
         <Input 
           className="border-0 bg-transparent focus-visible:ring-0 placeholder:text-muted-foreground h-10" 
-          placeholder={language === 'FR' ? "Rechercher..." : "Search..."} 
+          placeholder={t.common.loading.replace('...', '')} 
         />
       </div>
 
@@ -114,6 +114,7 @@ export function Topbar() {
           <DropdownMenuContent align="end">
             <DropdownMenuItem onClick={() => setLanguage("FR")}>Français</DropdownMenuItem>
             <DropdownMenuItem onClick={() => setLanguage("EN")}>English</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setLanguage("ES")}>Español</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
 
@@ -135,12 +136,12 @@ export function Topbar() {
           </DropdownMenuTrigger>
           <DropdownMenuContent className="w-56" align="end">
             <DropdownMenuLabel className="flex flex-col">
-              <span>{language === 'FR' ? "Mon Compte" : "My Account"}</span>
+              <span>{t.nav.profile}</span>
               <span className="text-xs font-normal text-muted-foreground truncate">{user?.email || 'Guest'}</span>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="cursor-pointer gap-2">
-              <UserIcon className="w-4 h-4" /> Profil
+            <DropdownMenuItem className="cursor-pointer gap-2" asChild>
+              <Link href="/connect"><UserIcon className="w-4 h-4" /> Profil</Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="cursor-pointer text-destructive gap-2" onClick={handleSignOut}>

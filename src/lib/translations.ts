@@ -1,5 +1,5 @@
 
-export type Language = 'FR' | 'EN';
+export type Language = 'FR' | 'EN' | 'ES';
 
 export const translations = {
   FR: {
@@ -29,10 +29,10 @@ export const translations = {
       heroTitle: "Scalez votre compte",
       heroSpan: "TikTok",
       heroDesc: "Idées virales, scripts haute-rétention et optimisation Shop. ViralForge est votre studio de croissance tout-en-un.",
-      ctaLink: "Connecter mon TikTok",
+      ctaLink: "Configurer mon Profil",
       quickTools: "Outils Rapides",
       statsTitle: "Statistiques TikTok",
-      statsDesc: "Connectez votre compte pour voir l'analyse",
+      statsDesc: "Configurez vos stats pour voir l'analyse",
       usageTitle: "Consommation",
       upgrade: "Passer en Pro",
     },
@@ -68,13 +68,13 @@ export const translations = {
       opportunities: "Opportunités AI",
     },
     profile: {
-      connectTitle: "Lier TikTok",
-      connectDesc: "Autorisez ViralForge à analyser vos données publiques pour des conseils sur mesure.",
-      btnConnect: "Se connecter avec TikTok",
-      btnDisconnect: "Déconnecter le compte",
+      connectTitle: "Profil Statistique",
+      connectDesc: "Entrez vos vraies données TikTok pour que l'IA vous donne des conseils ultra-précis.",
+      btnConnect: "Mettre à jour mon Profil",
+      btnDisconnect: "Réinitialiser les données",
       statsFollowers: "Abonnés",
-      statsEngagement: "Engagement",
-      statsViews: "Vues (30j)",
+      statsEngagement: "Engagement (%)",
+      statsViews: "Vues Moyennes",
     }
   },
   EN: {
@@ -104,10 +104,10 @@ export const translations = {
       heroTitle: "Scale your",
       heroSpan: "TikTok",
       heroDesc: "Viral ideas, high-converting scripts, and Shop optimization. ViralForge is your all-in-one growth studio.",
-      ctaLink: "Connect TikTok",
+      ctaLink: "Configure Profile",
       quickTools: "Quick Tools",
       statsTitle: "TikTok Stats",
-      statsDesc: "Connect your account to see analysis",
+      statsDesc: "Configure your stats to see analysis",
       usageTitle: "Usage",
       upgrade: "Go Pro",
     },
@@ -143,34 +143,109 @@ export const translations = {
       opportunities: "AI Opportunities",
     },
     profile: {
-      connectTitle: "Link TikTok",
-      connectDesc: "Authorize ViralForge to analyze your public data for tailor-made advice.",
-      btnConnect: "Connect with TikTok",
-      btnDisconnect: "Disconnect account",
+      connectTitle: "Statistical Profile",
+      connectDesc: "Enter your real TikTok data so the AI can give you ultra-precise advice.",
+      btnConnect: "Update my Profile",
+      btnDisconnect: "Reset data",
       statsFollowers: "Followers",
-      statsEngagement: "Engagement",
-      statsViews: "Views (30d)",
+      statsEngagement: "Engagement (%)",
+      statsViews: "Average Views",
+    }
+  },
+  ES: {
+    common: {
+      loading: "Cargando...",
+      save: "Guardar",
+      copy: "Copiar",
+      generate: "Generar",
+      history: "Historial",
+      niche: "Tu Nicho",
+      goal: "Objetivo",
+      selectNiche: "Selecciona un nicho",
+      selectGoal: "¿Cuál es tu meta?",
+      error: "Ocurrió un error",
+    },
+    nav: {
+      home: "Inicio",
+      ideas: "Ideas",
+      scripts: "Guiones",
+      trends: "Tendencias",
+      shop: "Tienda",
+      dashboard: "Panel",
+      profile: "Perfil TikTok",
+      logout: "Cerrar sesión",
+    },
+    home: {
+      heroTitle: "Escala tu",
+      heroSpan: "TikTok",
+      heroDesc: "Ideas virales, guiones de alta conversión y optimización de tienda. ViralForge es tu estudio de crecimiento todo en uno.",
+      ctaLink: "Configurar Perfil",
+      quickTools: "Herramientas Rápidas",
+      statsTitle: "Estadísticas TikTok",
+      statsDesc: "Configura tus estadísticas para ver el análisis",
+      usageTitle: "Uso",
+      upgrade: "Pasar a Pro",
+    },
+    ideas: {
+      title: "Generador de Ideas Virales",
+      desc: "No te quedes sin inspiración. La IA encuentra tu próximo buzz.",
+      config: "Configuración",
+      readyTitle: "¿Listo para brillar?",
+      readyDesc: "Completa el formulario a la izquierda para generar conceptos a medida.",
+    },
+    scripts: {
+      title: "Estudio de Guiones de Retención",
+      desc: "Guiones de alta conversión diseñados con ganchos psicológicos.",
+      concept: "Concepto del video",
+      analysis: "Análisis de Retención",
+      framework: "Estructura",
+      native: "Orgánico",
+      sales: "Ventas",
+    },
+    shop: {
+      title: "Optimizador de Tienda",
+      desc: "Maximiza tus ventas con descripciones y guiones optimizados por IA.",
+      details: "Detalles del Producto",
+      seo: "SEO de Producto",
+      live: "Guion en Vivo",
+      conversion: "Herramientas de Conversión",
+    },
+    trends: {
+      title: "Escáner de Tendencias",
+      desc: "Encuentra lo que es tendencia antes de que explote.",
+      hashtags: "Hashtags Tendencia",
+      sounds: "Sonidos Virales",
+      opportunities: "Oportunidades IA",
+    },
+    profile: {
+      connectTitle: "Perfil Estadístico",
+      connectDesc: "Ingresa tus datos reales de TikTok para que la IA te brinde consejos ultra precisos.",
+      btnConnect: "Actualizar mi Perfil",
+      btnDisconnect: "Restablecer datos",
+      statsFollowers: "Seguidores",
+      statsEngagement: "Engagement (%)",
+      statsViews: "Vistas Promedio",
     }
   }
 };
 
 export const NICHES = [
-  { FR: "Beauté & Soins", EN: "Beauty & Skincare" },
-  { FR: "Gaming", EN: "Gaming" },
-  { FR: "Tech & Gadgets", EN: "Tech & Gadgets" },
-  { FR: "Cuisine & Recettes", EN: "Cooking & Recipes" },
-  { FR: "Mode & Lifestyle", EN: "Fashion & Lifestyle" },
-  { FR: "Fitness & Sport", EN: "Fitness & Sports" },
-  { FR: "Voyage", EN: "Travel" },
-  { FR: "Business", EN: "Business" },
-  { FR: "Humour", EN: "Humor" },
-  { FR: "Éducation", EN: "Education" }
+  { FR: "Beauté & Soins", EN: "Beauty & Skincare", ES: "Belleza y Cuidado" },
+  { FR: "Gaming", EN: "Gaming", ES: "Gaming" },
+  { FR: "Tech & Gadgets", EN: "Tech & Gadgets", ES: "Tecnología" },
+  { FR: "Cuisine & Recettes", EN: "Cooking & Recipes", ES: "Cocina y Recetas" },
+  { FR: "Mode & Lifestyle", EN: "Fashion & Lifestyle", ES: "Moda y Estilo de Vida" },
+  { FR: "Fitness & Sport", EN: "Fitness & Sports", ES: "Fitness y Deporte" },
+  { FR: "Voyage", EN: "Travel", ES: "Viajes" },
+  { FR: "Business", EN: "Business", ES: "Negocios" },
+  { FR: "Humour", EN: "Humor", ES: "Humor" },
+  { FR: "Éducation", EN: "Education", ES: "Educación" }
 ];
 
 export const GOALS = [
-  { FR: "Faire des vues", EN: "Get views" },
-  { FR: "Générer des likes", EN: "Get likes" },
-  { FR: "Gagner des abonnés", EN: "Gain followers" },
-  { FR: "Vendre sur Shop", EN: "Sell on Shop" },
-  { FR: "Marque personnelle", EN: "Personal brand" }
+  { FR: "Faire des vues", EN: "Get views", ES: "Conseguir vistas" },
+  { FR: "Générer des likes", EN: "Get likes", ES: "Conseguir likes" },
+  { FR: "Gagner des abonnés", EN: "Gain followers", ES: "Ganar seguidores" },
+  { FR: "Vendre sur Shop", EN: "Sell on Shop", ES: "Vender en Tienda" },
+  { FR: "Marque personnelle", EN: "Personal brand", ES: "Marca personal" }
 ];

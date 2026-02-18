@@ -17,7 +17,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const saved = localStorage.getItem('language') as Language;
-    if (saved && (saved === 'FR' || saved === 'EN')) {
+    if (saved && (saved === 'FR' || saved === 'EN' || saved === 'ES')) {
       setLanguageState(saved);
     }
   }, []);

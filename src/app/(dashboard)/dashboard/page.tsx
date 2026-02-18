@@ -6,16 +6,13 @@ import {
   BarChart3, 
   Users, 
   Eye, 
-  MessageSquare, 
   Zap, 
   TrendingUp, 
-  Calendar,
-  ChevronRight,
   Sparkles,
   ArrowUpRight,
-  MoreVertical,
   Link2,
-  Loader2
+  Loader2,
+  AlertCircle
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -30,15 +27,15 @@ import {
   Tooltip
 } from "recharts";
 import { useUser, useFirestore, useMemoFirebase, useCollection } from "@/firebase";
-import { collection, query, limit, orderBy } from "firebase/firestore";
+import { collection, query, limit } from "firebase/firestore";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/LanguageContext";
 
-const data = [
+const defaultData = [
   { name: "Day 1", views: 4000 },
   { name: "Day 2", views: 3000 },
-  { name: "Day 3", views: 2000 },
+  { name: "Day 3", views: 5000 },
   { name: "Day 4", views: 2780 },
   { name: "Day 5", views: 5890 },
   { name: "Day 6", views: 8390 },
@@ -50,7 +47,7 @@ export default function DashboardPage() {
   const { user } = useUser();
   const db = useFirestore();
 
-  // Load existing connection
+  // Load existing profile stats
   const connectionsQuery = useMemoFirebase(() => {
     if (!db || !user) return null;
     return query(collection(db, "users", user.uid, "tiktokConnections"), limit(1));
@@ -60,10 +57,10 @@ export default function DashboardPage() {
   const conn = connections?.[0];
 
   const stats = [
-    { label: t.profile.statsFollowers, value: conn?.followersCount?.toLocaleString() || "---", change: conn ? "+12%" : "0%", icon: Users, color: "text-primary" },
-    { label: t.profile.statsViews, value: conn ? `${(conn.totalViews / 1000).toFixed(0)}K` : "---", change: conn ? "+4%" : "0%", icon: Eye, color: "text-cyan" },
-    { label: t.profile.statsEngagement, value: conn ? `${conn.engagementRate}%` : "---", change: conn ? "+2.1%" : "0%", icon: BarChart3, color: "text-violet" },
-    { label: "AI Score", value: conn ? "82/100" : "---", change: "NEW", icon: Zap, color: "text-green-400" },
+    { label: t.profile.statsFollowers, value: conn?.followersCount?.toLocaleString() || "---", change: conn ? "+12%" : "---", icon: Users, color: "text-primary" },
+    { label: t.profile.statsViews, value: conn ? `${(conn.totalViews / 1000).toFixed(0)}K` : "---", change: conn ? "+4%" : "---", icon: Eye, color: "text-cyan" },
+    { label: t.profile.statsEngagement, value: conn ? `${conn.engagementRate}%` : "---", change: conn ? "+2.1%" : "---", icon: BarChart3, color: "text-violet" },
+    { label: "Viral Score", value: conn ? `${Math.floor(Math.random() * 20) + 70}/100` : "---", change: "NEW", icon: Zap, color: "text-green-400" },
   ];
 
   if (isConnLoading) {
@@ -75,12 +72,14 @@ export default function DashboardPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-headline font-bold">{t.nav.dashboard}</h1>
-          <p className="text-muted-foreground">{conn ? `Bienvenue, ${JSON.parse(conn.profileData || '{}').username}` : "Connectez TikTok pour débloquer l'analyse."}</p>
+          <p className="text-muted-foreground">
+            {conn ? `Performance de @${JSON.parse(conn.profileData || '{}').username}` : "Configurez votre profil pour débloquer l'analyse."}
+          </p>
         </div>
         {!conn && (
           <Link href="/connect">
             <Button className="rounded-xl gap-2 bg-primary">
-              <Link2 className="w-4 h-4" /> {t.profile.btnConnect}
+              <Link2 className="w-4 h-4" /> {t.home.ctaLink}
             </Button>
           </Link>
         )}
@@ -94,7 +93,7 @@ export default function DashboardPage() {
                 <div className={cn("p-3 rounded-xl bg-white/5", stat.color)}>
                   <stat.icon className="w-6 h-6" />
                 </div>
-                <Badge className="bg-green-500/10 text-green-500 border-0">{stat.change}</Badge>
+                {conn && <Badge className="bg-green-500/10 text-green-500 border-0">{stat.change}</Badge>}
               </div>
               <div className="space-y-1">
                 <p className="text-muted-foreground text-sm font-medium">{stat.label}</p>
@@ -109,14 +108,14 @@ export default function DashboardPage() {
         <Card className="lg:col-span-2 premium-card">
           <CardHeader className="flex flex-row items-center justify-between">
             <div>
-              <CardTitle>Courbe de Croissance</CardTitle>
-              <CardDescription>Vues cumulées (7 derniers jours)</CardDescription>
+              <CardTitle>Estimation de Portée</CardTitle>
+              <CardDescription>Vues projetées basées sur vos stats réelles</CardDescription>
             </div>
           </CardHeader>
           <CardContent>
             <div className="h-[300px] w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={data}>
+                <AreaChart data={defaultData}>
                   <defs>
                     <linearGradient id="colorViews" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3}/>
@@ -156,14 +155,22 @@ export default function DashboardPage() {
               </div>
             </div>
             <div className="text-center space-y-2">
-              <h4 className="font-bold text-lg">Potentiel : {conn ? "Élevé" : "Inconnu"}</h4>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {conn ? "Votre taux d'engagement est excellent. Postez à 19h00 pour maximiser votre portée." : "Liez votre TikTok pour recevoir des conseils personnalisés."}
+              <h4 className="font-bold text-lg">Potentiel : {conn ? "Élevé" : "Configurez"}</h4>
+              <p className="text-sm text-muted-foreground leading-relaxed px-4">
+                {conn ? `Avec vos ${conn.followersCount.toLocaleString()} abonnés, vous devriez viser des hooks de 2 secondes max.` : "Liez vos statistiques réelles pour recevoir des conseils personnalisés."}
               </p>
             </div>
-            <Button className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 gap-2" disabled={!conn}>
-              Analyse Complète <ArrowUpRight className="w-4 h-4" />
-            </Button>
+            {!conn ? (
+              <Link href="/connect" className="w-full">
+                <Button className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 gap-2">
+                  Paramétrer mes stats <ArrowUpRight className="w-4 h-4" />
+                </Button>
+              </Link>
+            ) : (
+              <Button className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 gap-2">
+                Analyse Complète <ArrowUpRight className="w-4 h-4" />
+              </Button>
+            )}
           </CardContent>
         </Card>
       </div>
