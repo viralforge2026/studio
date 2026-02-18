@@ -9,25 +9,18 @@ Bienvenue dans ViralForge, votre studio de création assisté par IA pour TikTok
 - **Authentification** : Firebase Auth.
 - **Project ID** : `studio-281106854-daf96`
 
-## Fonctionnalités
-- **Générateur d'Idées** : Ne manquez plus d'inspiration.
-- **Script Studio** : Des scripts optimisés pour la rétention.
-- **Trend Scanner** : Identifiez les tendances avant tout le monde.
-- **Shop Optimizer** : Boostez vos ventes TikTok Shop.
-- **Profil Statistique** : Analyses basées sur vos vraies données.
-
-## Configuration TikTok API
-Utilisez les URLs suivantes dans votre console développeur TikTok (basées sur votre projet Firebase `studio-281106854-daf96`) :
+## Configuration TikTok Developer
+Utilisez ces URLs dans votre console développeur TikTok pour valider votre application (basées sur votre projet Firebase `studio-281106854-daf96`) :
 
 - **Redirect URL** : `https://studio-281106854-daf96.web.app/api/auth/tiktok/callback`
 - **Terms of Service URL** : `https://studio-281106854-daf96.web.app/terms`
 - **Privacy Policy URL** : `https://studio-281106854-daf96.web.app/privacy`
 - **Web/Desktop URL** : `https://studio-281106854-daf96.web.app/`
 
-## Plateforme
+## Plateforme & Compatibilité
 ViralForge est une **Web App Responsive (PWA)**. Elle est nativement compatible avec :
-- **Navigateurs Web** (Chrome, Safari, Edge)
-- **iOS** (via Safari)
+- **Navigateurs Web Desktop** (Chrome, Safari, Edge)
+- **iOS** (via Safari ou "Ajouter à l'écran d'accueil")
 - **Android** (via Chrome)
 
-L'interface s'adapte automatiquement pour offrir une expérience optimale sur mobile et tablette sans installation requise via les stores.
+L'interface s'adapte automatiquement pour offrir une expérience optimale sans installation requise via l'App Store ou le Play Store.
