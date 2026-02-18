@@ -15,9 +15,6 @@ Utilisez ces URLs pour vos configurations externes (Stripe, TikTok, etc.) :
 
 ## 📦 Guide de Déploiement
 
-### 💡 Note sur l'Environnement
-Dans cet environnement de développement (Firebase Studio), la connexion à Firebase est **automatique**. Vous n'avez pas besoin de taper `firebase login` ici. Les commandes ci-dessous sont à utiliser si vous travaillez sur votre propre ordinateur.
-
 ### 1. Déploiement des Règles de Sécurité (CLI)
 Les règles Firestore définissent qui peut accéder à vos données. Elles doivent être déployées via les outils Firebase sur votre machine locale :
 1. Installez les outils : `npm install -g firebase-tools`

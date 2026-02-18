@@ -3,91 +3,42 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * VIRALFORGE SECURITY RULES DOCUMENTATION
-     *
-     * Core Philosophy: 
-     * This ruleset enforces a strict User-Ownership model. Access to any data is 
-     * fundamentally tied to the authenticated user's UID. The system is designed 
-     * to be "private by default," where users can only read or write data 
-     * explicitly associated with their own account.
-     *
-     * Data Structure:
-     * The database follows a hierarchical, user-centric pattern: 
-     * /users/{userId}/{subcollection}/{documentId}.
-     * All application-specific data (ideas, scripts, scans, optimizations) 
-     * exists as subcollections under the primary User document.
-     *
-     * Key Security Decisions:
-     * 1. Path-Based Authorization: The {userId} wildcard in the path is the 
-     *    primary key for authorization.
-     * 2. No Public Listing: No collection allows public listing. A user must 
-     *    be authenticated and can only list documents within their own path.
-     * 3. Identity Verification: Every request is verified against the 
-     *    Firebase Auth token (`request.auth.uid`).
-     *
-     * Denormalization for Authorization:
-     * To ensure high performance and "Authorization Independence," every 
-     * document in a user's subcollection (e.g., GeneratedIdea, TrendScan) 
-     * contains a 'userId' field. This allows security rules to verify 
-     * ownership directly on the document being accessed without requiring 
-     * expensive `get()` calls to the parent User document.
-     *
-     * Structural Segregation:
-     * All user-generated content is strictly nested under the user's root 
-     * document. This prevents data leakage and ensures that queries 
-     * naturally align with security boundaries.
+     * VIRALFORGE SECURITY RULES
+     * 
+     * Modèle d'accès basé sur la propriété de l'utilisateur.
+     * Les utilisateurs ne peuvent accéder qu'à leurs propres données.
      */
 
-    // --- Helper Functions ---
-
-    /** @description Checks if the request is from an authenticated user. */
     function isSignedIn() {
       return request.auth != null;
     }
 
-    /** @description Checks if the authenticated user's UID matches the provided userId. */
     function isOwner(userId) {
       return isSignedIn() && request.auth.uid == userId;
     }
 
-    /** @description Checks ownership and ensures the document exists for state-changing operations. */
     function isExistingOwner(userId) {
       return isOwner(userId) && resource != null;
     }
 
-    /** @description Validates that the internal ownership field matches the path parameter on creation. */
     function isValidCreation(userId, fieldName) {
       return isOwner(userId) && request.resource.data[fieldName] == userId;
     }
 
-    /** @description Ensures the ownership field remains immutable during updates. */
     function isOwnerWithImmutableField(userId, fieldName) {
       return isExistingOwner(userId) && request.resource.data[fieldName] == resource.data[fieldName];
     }
 
-    // --- Collection Rules ---
-
-    /**
-     * @description Rules for the root User profile document.
-     * @path /users/{userId}
-     * @allow (get) If the user is the owner of the profile.
-     * @deny (list) Global user listing is strictly prohibited.
-     * @principle Self-creation and strict owner-only access for sensitive profile data.
-     */
+    // --- Profil Utilisateur ---
     match /users/{userId} {
       allow get: if isOwner(userId);
-      allow list: if false; 
+      allow list: if false; // Pas de liste globale d'utilisateurs
       allow create: if isValidCreation(userId, 'id');
       allow update: if isOwnerWithImmutableField(userId, 'id');
       allow delete: if isExistingOwner(userId);
 
-      /**
-       * @description Rules for AI-generated video ideas.
-       * @path /users/{userId}/generatedIdeas/{ideaId}
-       * @allow (create) If the user's auth UID matches the path and the data's 'userId'.
-       * @deny (update) If the 'userId' field in the data is being changed.
-       * @principle Path-based ownership with internal relational integrity validation.
-       */
+      // --- Sous-collections de contenu ---
+      
       match /generatedIdeas/{ideaId} {
         allow get, list: if isOwner(userId);
         allow create: if isValidCreation(userId, 'userId');
@@ -95,13 +46,6 @@ service cloud.firestore {
         allow delete: if isExistingOwner(userId);
       }
 
-      /**
-       * @description Rules for AI-generated video scripts.
-       * @path /users/{userId}/generatedScripts/{scriptId}
-       * @allow (list) If the user is viewing their own script subcollection.
-       * @deny (get) If a user attempts to access a script belonging to another userId.
-       * @principle Hierarchical path authorization ensuring private access to generated content.
-       */
       match /generatedScripts/{scriptId} {
         allow get, list: if isOwner(userId);
         allow create: if isValidCreation(userId, 'userId');
@@ -109,13 +53,6 @@ service cloud.firestore {
         allow delete: if isExistingOwner(userId);
       }
 
-      /**
-       * @description Rules for AI-powered TikTok trend analyses.
-       * @path /users/{userId}/trendScans/{scanId}
-       * @allow (delete) If the owner wishes to remove their own scan history.
-       * @deny (create) If the incoming userId field does not match the authenticated user.
-       * @principle Enforces relational integrity between the URL path and the document body.
-       */
       match /trendScans/{scanId} {
         allow get, list: if isOwner(userId);
         allow create: if isValidCreation(userId, 'userId');
@@ -123,17 +60,17 @@ service cloud.firestore {
         allow delete: if isExistingOwner(userId);
       }
 
-      /**
-       * @description Rules for TikTok Shop product optimizations.
-       * @path /users/{userId}/shopOptimizations/{optimizationId}
-       * @allow (update) If the owner updates an existing optimization without changing the owner ID.
-       * @deny (list) If a user tries to list optimizations under a different user's ID.
-       * @principle Robustness check: ensures document existence and owner verification for all writes.
-       */
       match /shopOptimizations/{optimizationId} {
         allow get, list: if isOwner(userId);
         allow create: if isValidCreation(userId, 'userId');
         allow update: if isOwnerWithImmutableField(userId, 'userId');
+        allow delete: if isExistingOwner(userId);
+      }
+      
+      // Support pour le prototype de connexion manuelle
+      match /tiktokConnections/{connId} {
+        allow get, list: if isOwner(userId);
+        allow create, update: if isOwner(userId);
         allow delete: if isExistingOwner(userId);
       }
     }
