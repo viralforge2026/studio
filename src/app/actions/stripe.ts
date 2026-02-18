@@ -1,8 +1,11 @@
-
 'use server';
 
 import Stripe from 'stripe';
 import { headers } from 'next/headers';
+
+if (!process.env.STRIPE_SECRET_KEY) {
+  console.log("Stripe disabled in free mode");
+}
 
 /**
  * Crée une session Stripe Checkout pour un plan spécifique.
@@ -14,7 +17,7 @@ export async function createCheckoutSession(userId: string, planId: string, pric
     throw new Error("La clé secrète Stripe (STRIPE_SECRET_KEY) n'est pas configurée dans les variables d'environnement.");
   }
 
-  // Initialisation de Stripe uniquement au moment de l'appel
+  // Initialisation de Stripe uniquement au moment de l'appel pour éviter les erreurs au démarrage
   const stripe = new Stripe(apiKey, {
     apiVersion: '2025-01-27-acacia',
   });
