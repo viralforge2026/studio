@@ -2,6 +2,12 @@
 
 Bienvenue dans ViralForge, votre studio de création assisté par IA pour TikTok.
 
+## Configuration Technique
+- **Node.js** : Version 20.x ou supérieure requise.
+- **Framework** : Next.js 15 (App Router).
+- **Base de données** : Firebase Firestore.
+- **Authentification** : Firebase Auth.
+
 ## Fonctionnalités
 - **Générateur d'Idées** : Ne manquez plus d'inspiration.
 - **Script Studio** : Des scripts optimisés pour la rétention.
