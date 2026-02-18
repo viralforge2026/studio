@@ -25,7 +25,6 @@ export const translations = {
       dashboard: "Dashboard",
       profile: "Profil TikTok",
       logout: "Déconnexion",
-      pricing: "Tarification",
     },
     home: {
       heroTitle: "Propulsez votre",
@@ -36,7 +35,6 @@ export const translations = {
       statsTitle: "Performance TikTok",
       statsDesc: "Configurez vos chiffres réels pour l'IA",
       usageTitle: "Consommation",
-      upgrade: "Passer en Pro",
     },
     ideas: {
       title: "Générateur d'Idées Virales",
@@ -76,24 +74,6 @@ export const translations = {
       statsFollowers: "Abonnés",
       statsEngagement: "Taux d'Engagement (%)",
       statsViews: "Vues moyennes (30j)",
-    },
-    pricing: {
-      title: "Choisissez votre Plan",
-      desc: "Débloquez la puissance de l'IA pour votre croissance TikTok.",
-      free: "Gratuit",
-      pro: "Pro",
-      business: "Business",
-      current: "Plan Actuel",
-      subscribe: "S'abonner",
-      popular: "Le plus populaire",
-      features: {
-        ideas: "10 Idées / mois",
-        unlimitedIdeas: "Idées illimitées",
-        scripts: "Scripts optimisés",
-        trends: "Scan de tendances",
-        shop: "Optimiseur Shop",
-        support: "Support prioritaire",
-      }
     }
   },
   EN: {
@@ -119,7 +99,6 @@ export const translations = {
       dashboard: "Dashboard",
       profile: "TikTok Profile",
       logout: "Logout",
-      pricing: "Pricing",
     },
     home: {
       heroTitle: "Scale your",
@@ -130,7 +109,6 @@ export const translations = {
       statsTitle: "TikTok Performance",
       statsDesc: "Configure your real stats for AI",
       usageTitle: "Usage",
-      upgrade: "Go Pro",
     },
     ideas: {
       title: "Viral Idea Generator",
@@ -170,24 +148,6 @@ export const translations = {
       statsFollowers: "Followers",
       statsEngagement: "Engagement Rate (%)",
       statsViews: "Avg Views (30d)",
-    },
-    pricing: {
-      title: "Choose your Plan",
-      desc: "Unlock the power of AI for your TikTok growth.",
-      free: "Free",
-      pro: "Pro",
-      business: "Business",
-      current: "Current Plan",
-      subscribe: "Subscribe",
-      popular: "Most Popular",
-      features: {
-        ideas: "10 Ideas / month",
-        unlimitedIdeas: "Unlimited Ideas",
-        scripts: "Optimized Scripts",
-        trends: "Trend Scanning",
-        shop: "Shop Optimizer",
-        support: "Priority Support",
-      }
     }
   },
   ES: {
@@ -213,7 +173,6 @@ export const translations = {
       dashboard: "Panel",
       profile: "Perfil TikTok",
       logout: "Cerrar sesión",
-      pricing: "Precios",
     },
     home: {
       heroTitle: "Escala tu",
@@ -224,7 +183,6 @@ export const translations = {
       statsTitle: "Rendimiento TikTok",
       statsDesc: "Configura tus estadísticas reales para la IA",
       usageTitle: "Uso",
-      upgrade: "Pasar a Pro",
     },
     ideas: {
       title: "Generador de Ideas Virales",
@@ -264,24 +222,6 @@ export const translations = {
       statsFollowers: "Seguidores",
       statsEngagement: "Tasa de Engagement (%)",
       statsViews: "Vistas promedio (30d)",
-    },
-    pricing: {
-      title: "Elige tu Plan",
-      desc: "Desbloquea el poder de la IA para tu crecimiento en TikTok.",
-      free: "Gratis",
-      pro: "Pro",
-      business: "Business",
-      current: "Plan Actual",
-      subscribe: "Suscribirse",
-      popular: "Más Popular",
-      features: {
-        ideas: "10 Ideas / mes",
-        unlimitedIdeas: "Ideas ilimitadas",
-        scripts: "Guiones optimizados",
-        trends: "Escaneo de tendencias",
-        shop: "Optimizador Shop",
-        support: "Soporte prioritario",
-      }
     }
   }
 };

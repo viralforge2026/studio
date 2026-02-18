@@ -16,22 +16,18 @@ Utilisez ces URLs pour vos configurations externes :
 
 ## 📦 Guide de Déploiement
 
-### 1. Build Local
-Pour générer les fichiers statiques de votre application :
-`npm run build`
-Les fichiers seront générés dans le dossier `out`.
-
-### 2. Déploiement des Règles de Sécurité (CLI)
-Les règles Firestore définissent qui peut accéder à vos données.
+### 1. Déploiement des Règles de Sécurité (CLI)
+Les règles Firestore définissent qui peut accéder à vos données. Elles doivent être déployées via les outils Firebase :
 1. Connectez-vous : `npx firebase login`
-2. Déployez les règles : `npx firebase deploy --only firestore`
+2. Sélectionnez votre projet : `npx firebase use studio-281106854-daf96`
+3. Déployez les règles : `npx firebase deploy --only firestore`
 
-### 3. Déploiement de l'Application (Hébergement Statique)
-Si vous utilisez `output: 'export'`, déployez vers Firebase Hosting Classique :
-1. Initialisez : `npx firebase init hosting` (choisissez le dossier `out`)
-2. Déployez : `npx firebase deploy --only hosting`
-
-**Note sur l'IA** : L'export statique désactive les fonctions serveur (Server Actions). Pour que l'IA (Genkit) fonctionne en production, utilisez **Firebase App Hosting** sans l'option `output: 'export'`.
+### 2. Déploiement de l'Application (App Hosting)
+C'est la méthode recommandée pour Next.js 15 car elle gère le SSR :
+1. Rendez-vous sur la [Console Firebase App Hosting](https://console.firebase.google.com/project/studio-281106854-daf96/apphosting).
+2. Connectez votre dépôt GitHub.
+3. Sélectionnez la branche principale.
+4. Firebase configurera un pipeline CI/CD automatique.
 
 ---
 

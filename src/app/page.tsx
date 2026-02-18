@@ -35,7 +35,6 @@ export default function Home() {
   }, [db, user]);
 
   const { data: userData } = useDoc(userRef);
-  const currentPlan = userData?.plan || "Premium (Free)";
 
   const quickTools = [
     {
