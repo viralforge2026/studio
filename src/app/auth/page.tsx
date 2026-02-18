@@ -31,23 +31,24 @@ export default function AuthPage() {
   const handleSignIn = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!auth) {
-      toast({ variant: "destructive", title: "Erreur", description: "Service d'authentification indisponible." });
+      toast({ variant: "destructive", title: "Erreur", description: "Le service d'authentification n'est pas prêt." });
       return;
     }
     if (!email || !password) {
-      toast({ variant: "destructive", title: "Champs requis", description: "Veuillez remplir tous les champs." });
+      toast({ variant: "destructive", title: "Champs requis", description: "Veuillez entrer un email et un mot de passe." });
       return;
     }
 
     setLoading(true);
     try {
       await initiateEmailSignIn(auth, email, password);
-      toast({ title: "Connexion réussie", description: "Bon retour sur ViralForge !" });
+      toast({ title: "Bienvenue !", description: "Connexion réussie." });
     } catch (error: any) {
+      console.error(error);
       toast({
         variant: "destructive",
         title: "Erreur de connexion",
-        description: error.message || "Vérifiez vos identifiants.",
+        description: error.message || "Identifiants incorrects.",
       });
     } finally {
       setLoading(false);
@@ -57,7 +58,7 @@ export default function AuthPage() {
   const handleSignUp = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!auth) {
-      toast({ variant: "destructive", title: "Erreur", description: "Service d'authentification indisponible." });
+      toast({ variant: "destructive", title: "Erreur", description: "Le service d'authentification n'est pas prêt." });
       return;
     }
     if (!email || !password) {
@@ -68,8 +69,9 @@ export default function AuthPage() {
     setLoading(true);
     try {
       await initiateEmailSignUp(auth, email, password);
-      toast({ title: "Compte créé", description: "Bienvenue sur ViralForge !" });
+      toast({ title: "Compte créé !", description: "Bienvenue sur ViralForge." });
     } catch (error: any) {
+      console.error(error);
       toast({
         variant: "destructive",
         title: "Erreur d'inscription",
@@ -81,18 +83,15 @@ export default function AuthPage() {
   };
 
   const handleGuest = async () => {
-    if (!auth) {
-      toast({ variant: "destructive", title: "Erreur", description: "Service d'authentification indisponible." });
-      return;
-    }
+    if (!auth) return;
     setLoading(true);
     try {
       await initiateAnonymousSignIn(auth);
-      toast({ title: "Mode invité activé", description: "Exploration en cours..." });
+      toast({ title: "Mode Invité", description: "Vous explorez l'application en mode limité." });
     } catch (error: any) {
       toast({
         variant: "destructive",
-        title: "Erreur mode invité",
+        title: "Erreur",
         description: error.message,
       });
     } finally {
@@ -116,7 +115,7 @@ export default function AuthPage() {
             <Zap className="w-6 h-6 text-white fill-white" />
           </div>
           <CardTitle className="text-2xl font-headline">ViralForge AI</CardTitle>
-          <CardDescription>Connectez-vous pour booster votre compte TikTok</CardDescription>
+          <CardDescription>Optimisez votre présence TikTok avec l'IA</CardDescription>
         </CardHeader>
         <CardContent>
           <Tabs defaultValue="login">
@@ -180,7 +179,7 @@ export default function AuthPage() {
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label>Mot de passe (min. 6 caractères)</Label>
+                  <Label>Mot de passe (6 car. min)</Label>
                   <div className="relative">
                     <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                     <Input 
@@ -198,7 +197,7 @@ export default function AuthPage() {
                   type="submit" 
                   disabled={loading}
                 >
-                  {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Créer un compte"}
+                  {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Créer mon compte"}
                 </Button>
               </form>
             </TabsContent>
@@ -218,7 +217,7 @@ export default function AuthPage() {
               onClick={handleGuest} 
               disabled={loading}
             >
-              {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Continuer comme Invité"}
+              Mode Invité
             </Button>
           </div>
         </CardContent>
