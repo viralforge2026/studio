@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -31,7 +30,7 @@ export const navItems = [
 export function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { auth } = useAuth();
+  const auth = useAuth();
 
   const handleLogout = async () => {
     if (auth) {

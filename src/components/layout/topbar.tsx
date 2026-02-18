@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Bell, Search, Menu, Zap, Globe, LogOut, User as UserIcon, Settings } from "lucide-react";
@@ -24,7 +23,7 @@ import { useAuth, useUser } from "@/firebase";
 export function Topbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { auth } = useAuth();
+  const auth = useAuth();
   const { user } = useUser();
   const [open, setOpen] = useState(false);
   const [language, setLanguage] = useState("FR");
