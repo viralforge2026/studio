@@ -16,6 +16,7 @@ export default function AuthPage() {
   const { user, isUserLoading } = useUser();
   const { toast } = useToast();
   const router = useRouter();
+  
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -26,46 +27,52 @@ export default function AuthPage() {
     }
   }, [user, isUserLoading, router]);
 
-  const handleSignIn = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!auth) return;
+  const handleSignIn = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!auth) {
+      toast({ variant: "destructive", title: "Erreur", description: "Service d'authentification indisponible." });
+      return;
+    }
+    if (!email || !password) {
+      toast({ variant: "destructive", title: "Champs requis", description: "Veuillez remplir tous les champs." });
+      return;
+    }
+
     setLoading(true);
     try {
       await initiateEmailSignIn(auth, email, password);
-      toast({
-        title: "Connexion réussie",
-        description: "Bon retour sur ViralForge !",
-      });
+      toast({ title: "Connexion réussie", description: "Bon retour sur ViralForge !" });
     } catch (error: any) {
       toast({
         variant: "destructive",
         title: "Erreur de connexion",
-        description: error.message || "Email ou mot de passe incorrect.",
+        description: error.message || "Vérifiez vos identifiants.",
       });
     } finally {
       setLoading(false);
     }
   };
 
-  const handleSignUp = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!auth) return;
+  const handleSignUp = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!auth) {
+      toast({ variant: "destructive", title: "Erreur", description: "Service d'authentification indisponible." });
+      return;
+    }
+    if (!email || !password) {
+      toast({ variant: "destructive", title: "Champs requis", description: "Veuillez remplir tous les champs." });
+      return;
+    }
+
     setLoading(true);
     try {
       await initiateEmailSignUp(auth, email, password);
-      toast({
-        title: "Compte créé",
-        description: "Bienvenue sur ViralForge !",
-      });
+      toast({ title: "Compte créé", description: "Bienvenue sur ViralForge !" });
     } catch (error: any) {
-      let message = "Impossible de créer le compte.";
-      if (error.code === 'auth/email-already-in-use') message = "Cet email est déjà utilisé.";
-      if (error.code === 'auth/weak-password') message = "Le mot de passe est trop court (min. 6 caractères).";
-      
       toast({
         variant: "destructive",
         title: "Erreur d'inscription",
-        description: error.message || message,
+        description: error.message || "Impossible de créer le compte.",
       });
     } finally {
       setLoading(false);
@@ -73,10 +80,14 @@ export default function AuthPage() {
   };
 
   const handleGuest = async () => {
-    if (!auth) return;
+    if (!auth) {
+      toast({ variant: "destructive", title: "Erreur", description: "Service d'authentification indisponible." });
+      return;
+    }
     setLoading(true);
     try {
       await initiateAnonymousSignIn(auth);
+      toast({ title: "Mode invité activé", description: "Exploration en cours..." });
     } catch (error: any) {
       toast({
         variant: "destructive",
@@ -142,7 +153,11 @@ export default function AuthPage() {
                     />
                   </div>
                 </div>
-                <Button className="w-full h-12 rounded-xl font-bold bg-primary hover:bg-primary/90" type="submit" disabled={loading}>
+                <Button 
+                  className="w-full h-12 rounded-xl font-bold bg-primary hover:bg-primary/90" 
+                  type="submit" 
+                  disabled={loading}
+                >
                   {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Se connecter"}
                 </Button>
               </form>
@@ -151,27 +166,37 @@ export default function AuthPage() {
               <form onSubmit={handleSignUp} className="space-y-4">
                 <div className="space-y-2">
                   <Label>Email</Label>
-                  <Input 
-                    type="email" 
-                    placeholder="votre@email.com" 
-                    className="h-12 rounded-xl bg-muted/50 border-white/5"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                  />
+                  <div className="relative">
+                    <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                    <Input 
+                      type="email" 
+                      placeholder="votre@email.com" 
+                      className="pl-10 h-12 rounded-xl bg-muted/50 border-white/5"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                    />
+                  </div>
                 </div>
                 <div className="space-y-2">
                   <Label>Mot de passe (min. 6 caractères)</Label>
-                  <Input 
-                    type="password" 
-                    placeholder="••••••••" 
-                    className="h-12 rounded-xl bg-muted/50 border-white/5"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                  />
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                    <Input 
+                      type="password" 
+                      placeholder="••••••••" 
+                      className="pl-10 h-12 rounded-xl bg-muted/50 border-white/5"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      required
+                    />
+                  </div>
                 </div>
-                <Button className="w-full h-12 rounded-xl font-bold bg-primary hover:bg-primary/90" type="submit" disabled={loading}>
+                <Button 
+                  className="w-full h-12 rounded-xl font-bold bg-primary hover:bg-primary/90" 
+                  type="submit" 
+                  disabled={loading}
+                >
                   {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Créer un compte"}
                 </Button>
               </form>
@@ -186,8 +211,13 @@ export default function AuthPage() {
                 <span className="bg-background px-2 text-muted-foreground">Ou</span>
               </div>
             </div>
-            <Button variant="outline" className="w-full h-12 rounded-xl border-white/10 hover:bg-white/5" onClick={handleGuest} disabled={loading}>
-              Continuer comme Invité
+            <Button 
+              variant="outline" 
+              className="w-full h-12 rounded-xl border-white/10 hover:bg-white/5" 
+              onClick={handleGuest} 
+              disabled={loading}
+            >
+              {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Continuer comme Invité"}
             </Button>
           </div>
         </CardContent>
