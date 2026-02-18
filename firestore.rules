@@ -1,0 +1,150 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * VIRALFORGE SECURITY RULES: PROTOTYPING MODE
+     * 
+     * Philosophy: Strict Ownership, Flexible Schema.
+     * 
+     * Core Philosophy: This ruleset enforces a strict user-ownership model. Every piece of data 
+     * is associated with a specific user and stored within their private data tree.
+     * 
+     * Data Structure: All data is organized hierarchically under the path /users/{userId}. 
+     * This includes profile information, TikTok connection details, AI-generated content 
+     * (ideas, scripts), and usage metrics.
+     * 
+     * Key Security Decisions: 
+     * - Authorization Independence: Security decisions rely on the path {userId} and 
+     *   denormalized userId/id fields within documents, avoiding expensive get() calls.
+     * - Immutable Ownership: Critical relational fields (like userId) are validated 
+     *   on creation and enforced as immutable on update.
+     * - Prototyping Flexibility: Rules do not enforce data types or presence of non-relational 
+     *   fields to allow for rapid UI/UX iteration.
+     */
+
+    // --- Helper Functions ---
+
+    /**
+     * @description Checks if the request is from a signed-in user.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Checks if the authenticated user's UID matches the provided userId.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * @description Combines ownership check with a check for document existence.
+     * Used for update and delete operations.
+     */
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Rules for the core UserProfile document.
+     * @path /users/{userId}
+     * @allow Authenticated user (create) where request.auth.uid matches path and data.id.
+     * @deny User 'A' (update) attempting to modify User 'B's profile.
+     * @principle Path-based ownership and relational integrity between path and data.id.
+     */
+    match /users/{userId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+
+      /**
+       * @description Rules for TikTok connection details and sensitive tokens.
+       * @path /users/{userId}/tiktokConnections/{tiktokConnectionId}
+       * @allow User (create) a connection document with their own userId in the data.
+       * @deny Unauthenticated access or cross-user reads.
+       * @principle Secure subcollection access via parent path ownership.
+       */
+      match /tiktokConnections/{tiktokConnectionId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
+       * @description Rules for AI-generated video ideas.
+       * @path /users/{userId}/generatedIdeas/{ideaId}
+       * @allow Owner (list) their own generated ideas.
+       * @deny Public (list) access to generated content.
+       * @principle User-scoped listing and denormalized ownership validation.
+       */
+      match /generatedIdeas/{ideaId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
+       * @description Rules for AI-generated scripts.
+       * @path /users/{userId}/generatedScripts/{scriptId}
+       * @allow Owner (update) a script they previously generated.
+       * @deny User (create) a script with a userId that doesn't match their auth UID.
+       * @principle Relational integrity and owner-only write permissions.
+       */
+      match /generatedScripts/{scriptId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
+       * @description Rules for trend scan results.
+       * @path /users/{userId}/trendScans/{scanId}
+       * @allow Owner (get) a specific trend scan result.
+       * @deny Attempting to (update) a non-existent scan result.
+       * @principle Existence check for destructive/modifying operations.
+       */
+      match /trendScans/{scanId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
+       * @description Rules for shop optimization results.
+       * @path /users/{userId}/shopOptimizations/{optimizationId}
+       * @allow Owner (create) an optimization document tied to their userId.
+       * @deny Changing the userId on an existing optimization record.
+       * @principle Immutability of relational fields for data integrity.
+       */
+      match /shopOptimizations/{optimizationId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
+       * @description Rules for monthly usage statistics and credit tracking.
+       * @path /users/{userId}/usageStatistics/{monthYear}
+       * @allow Owner (get) their usage for a specific month.
+       * @deny Manual (delete) of usage statistics by the user.
+       * @principle Restricts access to sensitive billing-related data.
+       */
+      match /usageStatistics/{monthYear} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if false; // Usage stats are protected from user deletion for billing integrity.
+      }
+    }
+  }
+}
