@@ -1,4 +1,3 @@
-
 # ViralForge – TikTok AI Studio
 
 Bienvenue dans ViralForge, votre studio de création assisté par IA pour TikTok.
@@ -16,7 +15,7 @@ Utilisez ces URLs pour vos configurations externes (Stripe, TikTok, etc.) :
 
 ## 📦 Guide de Déploiement
 
-### 1. Déploiement des Règles de Sécurité (CLI)
+## 1. Déploiement des Règles de Sécurité (CLI)
 Les règles Firestore définissent qui peut accéder à vos données. Elles doivent être déployées via les outils Firebase :
 1. Installez les outils : `npm install -g firebase-tools`
 2. Connectez-vous : `npx firebase login`
