@@ -4,17 +4,20 @@
 import Stripe from 'stripe';
 import { headers } from 'next/headers';
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
-  apiVersion: '2025-01-27-acacia',
-});
-
 /**
  * Crée une session Stripe Checkout pour un plan spécifique.
  */
 export async function createCheckoutSession(userId: string, planId: string, price: number) {
-  if (!process.env.STRIPE_SECRET_KEY) {
-    throw new Error("La clé secrète Stripe n'est pas configurée.");
+  const apiKey = process.env.STRIPE_SECRET_KEY;
+  
+  if (!apiKey) {
+    throw new Error("La clé secrète Stripe (STRIPE_SECRET_KEY) n'est pas configurée dans les variables d'environnement.");
   }
+
+  // Initialisation de Stripe uniquement au moment de l'appel
+  const stripe = new Stripe(apiKey, {
+    apiVersion: '2025-01-27-acacia',
+  });
 
   const host = (await headers()).get('host');
   const protocol = process.env.NODE_ENV === 'development' ? 'http' : 'https';
