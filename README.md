@@ -7,6 +7,7 @@ Bienvenue dans ViralForge, votre studio de création assisté par IA pour TikTok
 - **Framework** : Next.js 15 (App Router).
 - **Base de données** : Firebase Firestore.
 - **Authentification** : Firebase Auth.
+- **Project ID** : `studio-281106854-daf96`
 
 ## Fonctionnalités
 - **Générateur d'Idées** : Ne manquez plus d'inspiration.
