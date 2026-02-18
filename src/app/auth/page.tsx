@@ -11,6 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
+import Link from "next/link";
 
 export default function AuthPage() {
   const auth = useAuth();
@@ -108,8 +109,8 @@ export default function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-background">
-      <Card className="w-full max-w-md premium-card">
+    <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-background">
+      <Card className="w-full max-w-md premium-card mb-8">
         <CardHeader className="text-center">
           <div className="mx-auto w-12 h-12 bg-primary p-2 rounded-xl mb-4 flex items-center justify-center">
             <Zap className="w-6 h-6 text-white fill-white" />
@@ -222,6 +223,15 @@ export default function AuthPage() {
           </div>
         </CardContent>
       </Card>
+      
+      <footer className="flex gap-6 text-sm text-muted-foreground">
+        <Link href="/terms" className="hover:text-primary transition-colors underline-offset-4 hover:underline">
+          Conditions d'utilisation
+        </Link>
+        <Link href="/privacy" className="hover:text-primary transition-colors underline-offset-4 hover:underline">
+          Politique de confidentialité
+        </Link>
+      </footer>
     </div>
   );
 }
