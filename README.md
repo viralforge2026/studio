@@ -8,21 +8,22 @@ Bienvenue dans ViralForge, votre studio de création assisté par IA pour TikTok
 - **Framework** : Next.js 15 (App Router).
 - **Base de données** : Firebase Firestore.
 - **Authentification** : Firebase Auth.
-- **Hosting** : Firebase App Hosting (recommandé).
+- **Hosting** : Firebase App Hosting (pour le SSR) ou Hosting classique.
 - **Project ID** : `studio-281106854-daf96`
 
 ## Déploiement
 
 ### 1. Déploiement de l'Application (App Hosting)
-Pour que votre application Next.js soit accessible, utilisez **Firebase App Hosting** :
+C'est la méthode recommandée pour Next.js 15 :
 1. Allez dans la [Console Firebase](https://console.firebase.google.com/project/studio-281106854-daf96/apphosting).
-2. Connectez votre dépôt GitHub.
-3. Firebase déploiera automatiquement votre application à chaque "push" sur votre branche principale.
+2. Cliquez sur "Commencer" et connectez votre dépôt GitHub.
+3. Firebase configurera un pipeline CI/CD automatique.
 
 ### 2. Déploiement des Règles de Sécurité (CLI)
-Pour mettre à jour les règles Firestore ou les index :
-- Utilisez la commande : `npx firebase deploy --only firestore`
-- Ou pour tout déployer (si configuré) : `npx firebase deploy`
+Pour mettre à jour Firestore (règles et index) :
+- Installez les outils : `npm install -g firebase-tools`
+- Connectez-vous : `firebase login`
+- Déployez : `npx firebase deploy --only firestore`
 
 ## Configuration TikTok Developer
 Utilisez ces URLs dans votre console développeur TikTok :
@@ -30,7 +31,3 @@ Utilisez ces URLs dans votre console développeur TikTok :
 - **Redirect URL** : `https://studio-281106854-daf96.web.app/api/auth/tiktok/callback`
 - **Terms of Service URL** : `https://studio-281106854-daf96.web.app/terms`
 - **Privacy Policy URL** : `https://studio-281106854-daf96.web.app/privacy`
-- **Web/Desktop URL** : `https://studio-281106854-daf96.web.app/`
-
-## Plateforme & Compatibilité
-ViralForge est une **Web App Responsive (PWA)** optimisée pour Mobile et Desktop.
