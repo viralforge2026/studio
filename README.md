@@ -20,4 +20,5 @@ ViralForge est une **Web App Responsive**. Elle fonctionne sur :
 - **Navigateurs Web** (Chrome, Safari, Edge)
 - **iOS** (via Safari)
 - **Android** (via Chrome)
+
 L'interface s'adapte automatiquement à la taille de votre écran pour une expérience optimale sur mobile et tablette.
