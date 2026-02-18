@@ -3,7 +3,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useUser } from "@/firebase";
+import { useUser, useFirestore, useDoc, useMemoFirebase } from "@/firebase";
 import DashboardLayout from "./(dashboard)/layout";
 import { 
   Zap, 
@@ -21,11 +21,21 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/LanguageContext";
+import { doc } from "firebase/firestore";
 
 export default function Home() {
   const { user, isUserLoading } = useUser();
+  const db = useFirestore();
   const router = useRouter();
   const { t } = useLanguage();
+
+  const userRef = useMemoFirebase(() => {
+    if (!db || !user) return null;
+    return doc(db, "users", user.uid);
+  }, [db, user]);
+
+  const { data: userData } = useDoc(userRef);
+  const currentPlan = userData?.plan || "Free";
 
   const quickTools = [
     {
@@ -155,21 +165,23 @@ export default function Home() {
           <Card className="premium-card">
             <CardHeader>
               <CardTitle>{t.home.usageTitle}</CardTitle>
-              <CardDescription>Plan Gratuit</CardDescription>
+              <CardDescription>Plan {currentPlan}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Crédits AI</span>
-                  <span className="font-bold">2 / 10</span>
+                  <span className="font-bold">{currentPlan === 'Free' ? '2 / 10' : 'Illimité'}</span>
                 </div>
                 <div className="h-2 bg-muted rounded-full overflow-hidden">
-                  <div className="h-full bg-primary w-[20%]" />
+                  <div className={cn("h-full bg-primary", currentPlan === 'Free' ? "w-[20%]" : "w-full")} />
                 </div>
               </div>
-              <Button className="w-full h-12 rounded-xl gap-2 font-bold bg-gradient-to-r from-primary to-violet">
-                {t.home.upgrade}
-              </Button>
+              <Link href="/pricing" className="block w-full">
+                <Button className="w-full h-12 rounded-xl gap-2 font-bold bg-gradient-to-r from-primary to-violet">
+                  {currentPlan === 'Free' ? t.home.upgrade : "Voir mon plan"}
+                </Button>
+              </Link>
             </CardContent>
           </Card>
         </section>
