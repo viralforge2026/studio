@@ -2,14 +2,16 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Zap, Shield, Star, Loader2 } from "lucide-react";
+import { Check, Zap, Shield, Star, Loader2, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/components/LanguageContext";
 import { useUser, useFirestore, useDoc, useMemoFirebase } from "@/firebase";
-import { doc, setDoc } from "firebase/firestore";
+import { doc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { createCheckoutSession } from "@/app/actions/stripe";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export default function PricingPage() {
   const { t } = useLanguage();
@@ -30,7 +32,8 @@ export default function PricingPage() {
     {
       id: "Free",
       name: t.pricing.free,
-      price: "0€",
+      price: 0,
+      priceDisplay: "0€",
       desc: "Pour tester la puissance de l'IA.",
       features: [t.pricing.features.ideas, t.pricing.features.scripts],
       icon: Shield,
@@ -39,7 +42,8 @@ export default function PricingPage() {
     {
       id: "Pro",
       name: t.pricing.pro,
-      price: "19€",
+      price: 19,
+      priceDisplay: "19€",
       desc: "Idéal pour les créateurs sérieux.",
       features: [t.pricing.features.unlimitedIdeas, t.pricing.features.scripts, t.pricing.features.trends, t.pricing.features.shop],
       popular: true,
@@ -49,7 +53,8 @@ export default function PricingPage() {
     {
       id: "Business",
       name: t.pricing.business,
-      price: "49€",
+      price: 49,
+      priceDisplay: "49€",
       desc: "Pour les agences et les boutiques.",
       features: [t.pricing.features.unlimitedIdeas, t.pricing.features.scripts, t.pricing.features.trends, t.pricing.features.shop, t.pricing.features.support],
       icon: Star,
@@ -57,27 +62,29 @@ export default function PricingPage() {
     },
   ];
 
-  const handleUpgrade = async (planId: string) => {
-    if (!user || !db) return;
-    if (planId === currentPlan) return;
+  const handleUpgrade = async (plan: typeof plans[0]) => {
+    if (!user || !db) {
+      toast({ variant: "destructive", title: "Erreur", description: "Veuillez vous connecter." });
+      return;
+    }
+    if (plan.id === currentPlan) return;
+    if (plan.id === "Free") return; // On ne paye pas pour le gratuit
     
-    setLoading(planId);
+    setLoading(plan.id);
     try {
-      // Simulation d'un paiement Stripe réussi
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      // Appel de la Server Action pour créer la session Stripe
+      const { url } = await createCheckoutSession(user.uid, plan.id, plan.price);
       
-      const docRef = doc(db, "users", user.uid);
-      await setDoc(docRef, { plan: planId }, { merge: true });
-      
-      toast({
-        title: "Félicitations !",
-        description: `Vous êtes maintenant passé au plan ${planId}.`,
-      });
+      if (url) {
+        // Redirection vers la page de paiement Stripe
+        window.location.href = url;
+      }
     } catch (e: any) {
+      console.error(e);
       toast({
         variant: "destructive",
-        title: "Erreur",
-        description: "Impossible de mettre à jour le plan.",
+        title: "Erreur Stripe",
+        description: e.message || "Impossible de lancer le paiement. Vérifiez vos clés API.",
       });
     } finally {
       setLoading(null);
@@ -93,11 +100,22 @@ export default function PricingPage() {
         </p>
       </div>
 
+      {!process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY && (
+        <Alert variant="destructive" className="max-w-2xl mx-auto border-primary/50 bg-primary/5">
+          <AlertCircle className="h-4 w-4" />
+          <AlertTitle>Action Requise</AlertTitle>
+          <AlertDescription>
+            Pour activer les paiements réels, vous devez configurer vos clés API Stripe dans votre environnement (STRIPE_SECRET_KEY).
+          </AlertDescription>
+        </Alert>
+      )}
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {plans.map((plan) => (
           <Card key={plan.id} className={cn(
-            "premium-card relative flex flex-col",
-            plan.popular && "border-primary ring-2 ring-primary/20 scale-105 z-10"
+            "premium-card relative flex flex-col transition-all duration-500",
+            plan.popular && "border-primary ring-2 ring-primary/20 scale-105 z-10",
+            currentPlan === plan.id && "border-green-500/50"
           )}>
             {plan.popular && (
               <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] font-bold uppercase tracking-widest px-4 py-1 rounded-full">
@@ -113,7 +131,7 @@ export default function PricingPage() {
             </CardHeader>
             <CardContent className="flex-1 space-y-6">
               <div className="flex items-baseline gap-1">
-                <span className="text-4xl font-headline font-bold">{plan.price}</span>
+                <span className="text-4xl font-headline font-bold">{plan.priceDisplay}</span>
                 <span className="text-muted-foreground">/mois</span>
               </div>
               <ul className="space-y-3">
@@ -132,8 +150,8 @@ export default function PricingPage() {
                   plan.popular ? "bg-primary hover:bg-primary/90" : "bg-muted hover:bg-muted/80",
                   currentPlan === plan.id && "bg-green-500/10 text-green-500 hover:bg-green-500/10 cursor-default"
                 )}
-                onClick={() => handleUpgrade(plan.id)}
-                disabled={!!loading || currentPlan === plan.id}
+                onClick={() => handleUpgrade(plan)}
+                disabled={!!loading || currentPlan === plan.id || plan.id === "Free"}
               >
                 {loading === plan.id ? <Loader2 className="w-5 h-5 animate-spin" /> : 
                  currentPlan === plan.id ? t.pricing.current : t.pricing.subscribe}
