@@ -22,12 +22,12 @@ export default function DashboardLayout({
         const userSnap = await getDoc(userRef);
         
         if (!userSnap.exists()) {
-          // Initialisation du document utilisateur selon backend.json
+          // Initialisation du document utilisateur - Plan gratuit illimité pour le moment
           await setDoc(userRef, {
             id: user.uid,
             name: user.displayName || "Utilisateur ViralForge",
             email: user.email || "",
-            plan: "Free",
+            plan: "Premium (Beta)",
             createdAt: new Date().toISOString(),
             tiktokConnected: false,
             totalIdeasGenerated: 0,

@@ -12,8 +12,7 @@ import {
   Link2, 
   BarChart3, 
   LogOut,
-  Zap,
-  CreditCard
+  Zap
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -33,7 +32,6 @@ export function Sidebar() {
     { icon: TrendingUp, label: t.nav.trends, href: "/trends" },
     { icon: ShoppingBag, label: t.nav.shop, href: "/shop" },
     { icon: BarChart3, label: t.nav.dashboard, href: "/dashboard" },
-    { icon: CreditCard, label: t.nav.pricing, href: "/pricing" },
     { icon: Link2, label: t.nav.profile, href: "/connect" },
   ];
 

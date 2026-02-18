@@ -35,7 +35,7 @@ export default function Home() {
   }, [db, user]);
 
   const { data: userData } = useDoc(userRef);
-  const currentPlan = userData?.plan || "Free";
+  const currentPlan = userData?.plan || "Premium (Free)";
 
   const quickTools = [
     {
@@ -165,23 +165,21 @@ export default function Home() {
           <Card className="premium-card">
             <CardHeader>
               <CardTitle>{t.home.usageTitle}</CardTitle>
-              <CardDescription>Plan {currentPlan}</CardDescription>
+              <CardDescription>Accès Illimité</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Crédits AI</span>
-                  <span className="font-bold">{currentPlan === 'Free' ? '2 / 10' : 'Illimité'}</span>
+                  <span className="font-bold">Illimité</span>
                 </div>
                 <div className="h-2 bg-muted rounded-full overflow-hidden">
-                  <div className={cn("h-full bg-primary", currentPlan === 'Free' ? "w-[20%]" : "w-full")} />
+                  <div className="h-full bg-primary w-full" />
                 </div>
               </div>
-              <Link href="/pricing" className="block w-full">
-                <Button className="w-full h-12 rounded-xl gap-2 font-bold bg-gradient-to-r from-primary to-violet">
-                  {currentPlan === 'Free' ? t.home.upgrade : "Voir mon plan"}
-                </Button>
-              </Link>
+              <div className="p-4 rounded-xl bg-primary/5 border border-primary/10 text-xs text-center text-primary font-bold">
+                VERSION BÊTA GRATUITE ACTIVE
+              </div>
             </CardContent>
           </Card>
         </section>

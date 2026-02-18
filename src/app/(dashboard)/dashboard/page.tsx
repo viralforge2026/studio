@@ -11,8 +11,7 @@ import {
   Sparkles,
   ArrowUpRight,
   Link2,
-  Loader2,
-  AlertCircle
+  Loader2
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -60,7 +59,7 @@ export default function DashboardPage() {
     { label: t.profile.statsFollowers, value: conn?.followersCount?.toLocaleString() || "---", change: conn ? "+12%" : "---", icon: Users, color: "text-primary" },
     { label: t.profile.statsViews, value: conn ? `${(conn.totalViews / 1000).toFixed(0)}K` : "---", change: conn ? "+4%" : "---", icon: Eye, color: "text-cyan" },
     { label: t.profile.statsEngagement, value: conn ? `${conn.engagementRate}%` : "---", change: conn ? "+2.1%" : "---", icon: BarChart3, color: "text-violet" },
-    { label: "Viral Score", value: conn ? `${Math.floor(Math.random() * 20) + 70}/100` : "---", change: "NEW", icon: Zap, color: "text-green-400" },
+    { label: "Viral Score", value: conn ? `${Math.floor(Math.random() * 20) + 70}/100` : "---", change: "LIVE", icon: Zap, color: "text-green-400" },
   ];
 
   if (isConnLoading) {
@@ -151,7 +150,7 @@ export default function DashboardPage() {
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
                 <span className="text-4xl font-headline font-bold">{conn ? 82 : 0}</span>
-                <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">{conn ? "A- GRADE" : "N/A"}</span>
+                <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">{conn ? "GRADE A" : "N/A"}</span>
               </div>
             </div>
             <div className="text-center space-y-2">
@@ -160,16 +159,12 @@ export default function DashboardPage() {
                 {conn ? `Avec vos ${conn.followersCount.toLocaleString()} abonnés, vous devriez viser des hooks de 2 secondes max.` : "Liez vos statistiques réelles pour recevoir des conseils personnalisés."}
               </p>
             </div>
-            {!conn ? (
+            {!conn && (
               <Link href="/connect" className="w-full">
                 <Button className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 gap-2">
                   Paramétrer mes stats <ArrowUpRight className="w-4 h-4" />
                 </Button>
               </Link>
-            ) : (
-              <Button className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 gap-2">
-                Analyse Complète <ArrowUpRight className="w-4 h-4" />
-              </Button>
             )}
           </CardContent>
         </Card>
