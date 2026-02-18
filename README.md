@@ -10,19 +10,20 @@ Bienvenue dans ViralForge, votre studio de création assisté par IA pour TikTok
 
 ---
 
-## 📦 Guide de Déploiement (Ce que VOUS devez faire)
+## 📦 Guide de Déploiement (Étape par Étape)
 
-### 1. Déploiement des Règles de Sécurité (Depuis votre terminal)
-Les règles Firestore définissent qui peut accéder à vos données. Tapez ces commandes dans votre terminal :
-1. `npx firebase login` (pour vous connecter à votre compte Google)
-2. `npx firebase deploy --only firestore` (pour envoyer les règles de sécurité)
+### 1. Déploiement des Règles de Sécurité (CLI)
+Les règles Firestore définissent qui peut accéder à vos données. Elles doivent être déployées via votre terminal :
+1. Connectez-vous : `npx firebase login`
+2. Déployez les règles : `npx firebase deploy --only firestore`
 
-### 2. Déploiement du site Web (Console Firebase)
-Comme vous utilisez Next.js 15, utilisez **App Hosting** :
-1. Allez sur [la console App Hosting](https://console.firebase.google.com/project/studio-281106854-daf96/apphosting).
-2. Cliquez sur **"Commencer"**.
-3. Connectez votre compte **GitHub** et sélectionnez votre projet.
-4. Firebase s'occupera de compiler et mettre en ligne votre application automatiquement à chaque fois que vous mettrez à jour votre code sur GitHub.
+### 2. Déploiement de l'Application (App Hosting)
+C'est la méthode recommandée pour Next.js 15. **Note : GitHub est GRATUIT pour cet usage.**
+1. Créez un compte gratuit sur [GitHub](https://github.com) si vous n'en avez pas.
+2. Envoyez votre code sur un nouveau dépôt (public ou privé, les deux sont gratuits).
+3. Rendez-vous sur la [Console Firebase App Hosting](https://console.firebase.google.com/project/studio-281106854-daf96/apphosting).
+4. Cliquez sur **"Commencer"** et connectez votre dépôt GitHub.
+5. Firebase s'occupera du reste automatiquement !
 
 ---
 
