@@ -3,19 +3,13 @@
 
 import { useState, useEffect } from "react";
 import { 
-  User as UserIcon, 
   CheckCircle2, 
-  ShieldCheck, 
+  Info, 
+  Loader2, 
+  TrendingUp, 
+  LayoutDashboard,
   Zap,
-  Info,
-  Loader2,
-  ExternalLink,
-  Users,
-  Eye,
-  BarChart3,
-  RefreshCw,
-  TrendingUp,
-  LayoutDashboard
+  AlertCircle
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -26,19 +20,37 @@ import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/components/LanguageContext";
 import { useUser, useFirestore, useMemoFirebase, useCollection } from "@/firebase";
 import { doc, setDoc, collection, query, limit } from "firebase/firestore";
-import { cn } from "@/lib/utils";
+import { getTikTokAuthUrl } from "@/lib/tiktok";
+import { useSearchParams } from "next/navigation";
 
 export default function ConnectPage() {
   const { t } = useLanguage();
   const { toast } = useToast();
   const { user } = useUser();
   const db = useFirestore();
+  const searchParams = useSearchParams();
 
   const [handle, setHandle] = useState("");
   const [followers, setFollowers] = useState("");
   const [engagement, setEngagement] = useState("");
   const [avgViews, setAvgViews] = useState("");
   const [saving, setSaving] = useState(false);
+
+  // Check for success/error from TikTok callback
+  useEffect(() => {
+    if (searchParams.get('success') === 'true') {
+      toast({
+        title: "TikTok Connecté !",
+        description: "Votre compte a été lié avec succès (simulation).",
+      });
+    } else if (searchParams.get('error')) {
+      toast({
+        variant: "destructive",
+        title: "Erreur TikTok",
+        description: "La connexion a échoué ou a été annulée.",
+      });
+    }
+  }, [searchParams, toast]);
 
   // Load existing data
   const connectionsQuery = useMemoFirebase(() => {
@@ -58,9 +70,13 @@ export default function ConnectPage() {
     }
   }, [activeConnection]);
 
+  const handleTikTokLogin = () => {
+    window.location.href = getTikTokAuthUrl();
+  };
+
   const handleSaveStats = async () => {
     if (!handle || !user || !db) {
-      toast({ variant: "destructive", title: "Error", description: "Missing handle or user context." });
+      toast({ variant: "destructive", title: "Erreur", description: "Nom d'utilisateur requis." });
       return;
     }
     setSaving(true);
@@ -90,7 +106,7 @@ export default function ConnectPage() {
 
       toast({
         title: "Profil mis à jour !",
-        description: "Vos vraies statistiques ont été enregistrées pour l'IA.",
+        description: "Vos statistiques réelles ont été enregistrées.",
       });
     } catch (e: any) {
       toast({ variant: "destructive", title: "Erreur", description: e.message });
@@ -119,9 +135,28 @@ export default function ConnectPage() {
               <TrendingUp className="w-8 h-8 text-primary" />
             </div>
             <CardTitle className="text-2xl">Données TikTok</CardTitle>
-            <CardDescription>Saisissez vos chiffres réels</CardDescription>
+            <CardDescription>Entrez vos chiffres officiels</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
+            <Button 
+              className="w-full h-14 rounded-xl font-bold bg-[#000000] hover:bg-[#222222] text-white text-lg gap-3 mb-6"
+              onClick={handleTikTokLogin}
+            >
+              <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.03 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-1.13-.35-2.43-.2-3.41.44-.71.46-1.18 1.27-1.25 2.12-.02.32-.02.64.01.96.11.85.63 1.61 1.34 2.11.7.5 1.58.74 2.45.67.93-.03 1.84-.46 2.41-1.21.35-.44.57-.96.65-1.52.08-1.59.03-3.18.05-4.77V.02z"/>
+              </svg>
+              Se connecter avec TikTok
+            </Button>
+
+            <div className="relative mb-6">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t border-muted" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-card px-2 text-muted-foreground">Ou saisie manuelle</span>
+              </div>
+            </div>
+
             <div className="space-y-2">
               <Label>Nom d'utilisateur</Label>
               <div className="relative">
@@ -139,7 +174,7 @@ export default function ConnectPage() {
                 <Label>{t.profile.statsFollowers}</Label>
                 <Input 
                   type="number"
-                  placeholder="10500" 
+                  placeholder="10000" 
                   className="rounded-xl h-12 bg-muted/50 border-white/5"
                   value={followers}
                   onChange={(e) => setFollowers(e.target.value)}
@@ -150,7 +185,7 @@ export default function ConnectPage() {
                 <Input 
                   type="number"
                   step="0.1"
-                  placeholder="5.2" 
+                  placeholder="5.0" 
                   className="rounded-xl h-12 bg-muted/50 border-white/5"
                   value={engagement}
                   onChange={(e) => setEngagement(e.target.value)}
@@ -161,7 +196,7 @@ export default function ConnectPage() {
               <Label>{t.profile.statsViews} (30j)</Label>
               <Input 
                 type="number"
-                placeholder="450000" 
+                placeholder="250000" 
                 className="rounded-xl h-12 bg-muted/50 border-white/5"
                 value={avgViews}
                 onChange={(e) => setAvgViews(e.target.value)}
@@ -183,22 +218,22 @@ export default function ConnectPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Zap className="w-5 h-5 text-primary" />
-                Analyse IA Précise
+                Analyse Précise
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-sm text-muted-foreground leading-relaxed">
-                En entrant vos vraies statistiques, l'IA de ViralForge peut calculer votre **Viral Score** et vous dire exactement quel type de contenu privilégier pour dépasser vos paliers actuels.
+                En connectant votre compte ou en entrant vos chiffres, l'IA adapte ses scripts à votre **audience réelle**. 
               </p>
               {activeConnection && (
-                <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-4">
+                <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
                       <LayoutDashboard className="w-5 h-5 text-primary" />
                     </div>
                     <div>
-                      <h4 className="font-bold">Profil Configuré</h4>
-                      <p className="text-xs text-muted-foreground">@{handle} prêt pour l'analyse.</p>
+                      <h4 className="font-bold">Profil Actif</h4>
+                      <p className="text-xs text-muted-foreground">@{handle}</p>
                     </div>
                   </div>
                 </div>
@@ -207,10 +242,10 @@ export default function ConnectPage() {
           </Card>
           
           <Alert className="bg-cyan/5 border-cyan/20">
-            <Info className="w-4 h-4 text-cyan" />
-            <AlertTitle className="text-cyan font-bold">Pourquoi ces données ?</AlertTitle>
+            <AlertCircle className="w-4 h-4 text-cyan" />
+            <AlertTitle className="text-cyan font-bold">Sécurité des données</AlertTitle>
             <AlertDescription className="text-xs text-cyan/80">
-              Sans API TikTok officielle, vos chiffres nous permettent de simuler les performances de votre compte pour que les scripts générés soient adaptés à votre audience réelle.
+              Nous n'utilisons vos accès que pour lire vos statistiques publiques et améliorer vos suggestions de contenu.
             </AlertDescription>
           </Alert>
         </div>
