@@ -24,7 +24,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/components/LanguageContext";
-import { useUser, useFirestore, useMemoFirebase, useCollection, updateDocumentNonBlocking } from "@/firebase";
+import { useUser, useFirestore, useMemoFirebase, useCollection } from "@/firebase";
 import { doc, setDoc, collection, query, limit } from "firebase/firestore";
 import { cn } from "@/lib/utils";
 
