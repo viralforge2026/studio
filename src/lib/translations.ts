@@ -29,10 +29,10 @@ export const translations = {
       heroTitle: "Scalez votre compte",
       heroSpan: "TikTok",
       heroDesc: "Idées virales, scripts haute-rétention et optimisation Shop. ViralForge est votre studio de croissance tout-en-un.",
-      ctaLink: "Lier mon pseudo",
+      ctaLink: "Connecter mon TikTok",
       quickTools: "Outils Rapides",
       statsTitle: "Statistiques TikTok",
-      statsDesc: "Renseignez votre pseudo pour voir l'analyse",
+      statsDesc: "Connectez votre compte pour voir l'analyse",
       usageTitle: "Consommation",
       upgrade: "Passer en Pro",
     },
@@ -66,6 +66,15 @@ export const translations = {
       hashtags: "Hashtags Tendances",
       sounds: "Sons Viraux",
       opportunities: "Opportunités AI",
+    },
+    profile: {
+      connectTitle: "Lier TikTok",
+      connectDesc: "Autorisez ViralForge à analyser vos données publiques pour des conseils sur mesure.",
+      btnConnect: "Se connecter avec TikTok",
+      btnDisconnect: "Déconnecter le compte",
+      statsFollowers: "Abonnés",
+      statsEngagement: "Engagement",
+      statsViews: "Vues (30j)",
     }
   },
   EN: {
@@ -94,11 +103,11 @@ export const translations = {
     home: {
       heroTitle: "Scale your",
       heroSpan: "TikTok",
-      heroDesc: "Viral ideas, high-retention scripts, and Shop optimization. ViralForge is your all-in-one growth studio.",
-      ctaLink: "Link my handle",
+      heroDesc: "Viral ideas, high-converting scripts, and Shop optimization. ViralForge is your all-in-one growth studio.",
+      ctaLink: "Connect TikTok",
       quickTools: "Quick Tools",
       statsTitle: "TikTok Stats",
-      statsDesc: "Enter your handle to see analysis",
+      statsDesc: "Connect your account to see analysis",
       usageTitle: "Usage",
       upgrade: "Go Pro",
     },
@@ -132,6 +141,15 @@ export const translations = {
       hashtags: "Trending Hashtags",
       sounds: "Viral Sounds",
       opportunities: "AI Opportunities",
+    },
+    profile: {
+      connectTitle: "Link TikTok",
+      connectDesc: "Authorize ViralForge to analyze your public data for tailor-made advice.",
+      btnConnect: "Connect with TikTok",
+      btnDisconnect: "Disconnect account",
+      statsFollowers: "Followers",
+      statsEngagement: "Engagement",
+      statsViews: "Views (30d)",
     }
   }
 };
