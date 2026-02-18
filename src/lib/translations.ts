@@ -219,7 +219,7 @@ export const translations = {
     },
     profile: {
       connectTitle: "Perfil Estadístico",
-      connectDesc: "Ingresa tus datos reales de TikTok para que la IA te brinde consejos ultra precisos.",
+      connectDesc: "Ingresa tus datos reales de TikTok para que la IA te brinda consejos ultra precisos.",
       btnConnect: "Actualizar mi Perfil",
       btnDisconnect: "Restablecer datos",
       statsFollowers: "Seguidores",
