@@ -12,10 +12,31 @@ import {
   Loader2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+const NICHES = [
+  "Beauté & Soins",
+  "Gaming",
+  "Tech & Gadgets",
+  "Cuisine & Recettes",
+  "Mode & Lifestyle",
+  "Fitness & Sport",
+  "Voyage & Aventure",
+  "Business & Entrepreneuriat",
+  "Humour & Divertissement",
+  "Éducation & Apprentissage"
+];
+
+const GOALS = [
+  "Faire un maximum de vues",
+  "Générer des likes et commentaires",
+  "Gagner des abonnés",
+  "Vendre sur TikTok Shop",
+  "Développer ma marque personnelle"
+];
 
 export default function IdeasPage() {
   const [niche, setNiche] = useState("");
@@ -40,11 +61,11 @@ export default function IdeasPage() {
     <div className="space-y-10">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-headline font-bold">Viral Ideas Generator</h1>
-          <p className="text-muted-foreground">Stop staring at a blank screen. Let AI find your next big hit.</p>
+          <h1 className="text-3xl font-headline font-bold">Générateur d'Idées Virales</h1>
+          <p className="text-muted-foreground">Ne manquez plus jamais d'inspiration. L'IA trouve votre prochain buzz.</p>
         </div>
         <Button variant="outline" className="gap-2 rounded-xl">
-          <History className="w-4 h-4" /> View History
+          <History className="w-4 h-4" /> Historique
         </Button>
       </div>
 
@@ -53,30 +74,36 @@ export default function IdeasPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-primary" />
-              Generator Input
+              Configuration
             </CardTitle>
-            <CardDescription>Tell us about your niche and goals.</CardDescription>
+            <CardDescription>Choisissez votre domaine et votre but.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="niche">Your Niche</Label>
-              <Input 
-                id="niche" 
-                placeholder="e.g. Minimalist Home Decor" 
-                value={niche}
-                onChange={(e) => setNiche(e.target.value)}
-                className="rounded-xl h-12 bg-muted/50 border-white/5"
-              />
+              <Label htmlFor="niche">Votre Niche</Label>
+              <Select onValueChange={setNiche} value={niche}>
+                <SelectTrigger className="rounded-xl h-12 bg-muted/50 border-white/5">
+                  <SelectValue placeholder="Sélectionnez une niche" />
+                </SelectTrigger>
+                <SelectContent>
+                  {NICHES.map((n) => (
+                    <SelectItem key={n} value={n}>{n}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="objective">Video Objective</Label>
-              <Input 
-                id="objective" 
-                placeholder="e.g. Driving sales to TikTok Shop" 
-                value={objective}
-                onChange={(e) => setObjective(e.target.value)}
-                className="rounded-xl h-12 bg-muted/50 border-white/5"
-              />
+              <Label htmlFor="objective">Objectif de la vidéo</Label>
+              <Select onValueChange={setObjective} value={objective}>
+                <SelectTrigger className="rounded-xl h-12 bg-muted/50 border-white/5">
+                  <SelectValue placeholder="Quel est votre but ?" />
+                </SelectTrigger>
+                <SelectContent>
+                  {GOALS.map((g) => (
+                    <SelectItem key={g} value={g}>{g}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
             <Button 
               className="w-full h-12 rounded-xl gap-2 font-bold" 
@@ -84,7 +111,7 @@ export default function IdeasPage() {
               disabled={loading || !niche || !objective}
             >
               {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Lightbulb className="w-5 h-5" />}
-              Generate Ideas
+              Générer des Idées
             </Button>
           </CardContent>
         </Card>
@@ -96,8 +123,8 @@ export default function IdeasPage() {
                 <Sparkles className="w-12 h-12 text-muted-foreground opacity-20" />
               </div>
               <div className="max-w-xs space-y-2">
-                <h3 className="font-headline font-bold text-xl">Ready to spark?</h3>
-                <p className="text-muted-foreground">Fill in the form on the left to generate viral content ideas tailored to your account.</p>
+                <h3 className="font-headline font-bold text-xl">Prêt à briller ?</h3>
+                <p className="text-muted-foreground">Remplissez le formulaire à gauche pour générer des concepts sur mesure.</p>
               </div>
             </div>
           )}
@@ -119,11 +146,11 @@ export default function IdeasPage() {
                   <CardHeader className="pb-2">
                     <div className="flex justify-between items-start">
                       <Badge variant="secondary" className="bg-primary/10 text-primary border-0 font-bold mb-2">
-                        Idea #{index + 1}
+                        Idée #{index + 1}
                       </Badge>
                       <div className="flex items-center gap-1 text-sm font-bold text-yellow-500">
                         <Star className="w-4 h-4 fill-yellow-500" />
-                        {idea.viralityScore}/10 Virality
+                        {idea.viralityScore}/10 Viralité
                       </div>
                     </div>
                     <CardTitle className="text-2xl group-hover:text-primary transition-colors">{idea.title}</CardTitle>
@@ -132,10 +159,10 @@ export default function IdeasPage() {
                     <p className="text-muted-foreground leading-relaxed">{idea.description}</p>
                     <div className="flex gap-2">
                       <Button variant="outline" className="rounded-xl h-10 gap-2 border-white/10 hover:border-primary/50">
-                        Copy Description
+                        Copier Description
                       </Button>
                       <Button className="rounded-xl h-10 gap-2">
-                        Use for Script <ArrowRight className="w-4 h-4" />
+                        Créer le Script <ArrowRight className="w-4 h-4" />
                       </Button>
                     </div>
                   </CardContent>

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Bell, Search, Menu, Zap } from "lucide-react";
+import { Bell, Search, Menu, Zap, Globe, LogOut, User as UserIcon, Settings } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { 
@@ -16,18 +16,29 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { navItems } from "./sidebar";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useState, useEffect } from "react";
+import { useAuth, useUser } from "@/firebase";
 
 export function Topbar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { auth } = useAuth();
+  const { user } = useUser();
   const [open, setOpen] = useState(false);
+  const [language, setLanguage] = useState("FR");
 
-  // Close mobile menu on navigation
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
+  const handleSignOut = async () => {
+    if (auth) {
+      await auth.signOut();
+      router.push("/auth");
+    }
+  };
 
   return (
     <header className="sticky top-0 z-40 w-full glass-morphism px-6 py-4 flex items-center justify-between">
@@ -78,11 +89,25 @@ export function Topbar() {
         <Search className="w-4 h-4 text-muted-foreground" />
         <Input 
           className="border-0 bg-transparent focus-visible:ring-0 placeholder:text-muted-foreground h-10" 
-          placeholder="Search trends, scripts..." 
+          placeholder="Rechercher des tendances, scripts..." 
         />
       </div>
 
       <div className="flex items-center gap-4">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="sm" className="gap-2 text-xs font-bold">
+              <Globe className="w-4 h-4" />
+              {language}
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onClick={() => setLanguage("FR")}>Français</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setLanguage("EN")}>English</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setLanguage("ES")}>Español</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+
         <Button variant="ghost" size="icon" className="relative text-muted-foreground hover:text-primary transition-colors">
           <Bell className="w-5 h-5" />
           <span className="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full ring-2 ring-background"></span>
@@ -92,19 +117,29 @@ export function Topbar() {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="relative h-10 w-10 rounded-full ring-1 ring-white/10 p-0 overflow-hidden transition-all hover:ring-primary/50">
               <Avatar className="h-full w-full">
-                <AvatarImage src="https://picsum.photos/seed/viralforge-avatar/100/100" />
-                <AvatarFallback className="bg-primary/20 text-primary">VF</AvatarFallback>
+                <AvatarImage src={`https://picsum.photos/seed/${user?.uid || 'user'}/100/100`} />
+                <AvatarFallback className="bg-primary/20 text-primary">
+                  {user?.email?.charAt(0).toUpperCase() || 'U'}
+                </AvatarFallback>
               </Avatar>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="w-56" align="end">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuLabel className="flex flex-col">
+              <span>Mon Compte</span>
+              <span className="text-xs font-normal text-muted-foreground truncate">{user?.email || 'Invité'}</span>
+            </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="cursor-pointer">Profile</DropdownMenuItem>
-            <DropdownMenuItem className="cursor-pointer">Billing</DropdownMenuItem>
-            <DropdownMenuItem className="cursor-pointer">Settings</DropdownMenuItem>
+            <DropdownMenuItem className="cursor-pointer gap-2">
+              <UserIcon className="w-4 h-4" /> Profil
+            </DropdownMenuItem>
+            <DropdownMenuItem className="cursor-pointer gap-2">
+              <Settings className="w-4 h-4" /> Paramètres
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="cursor-pointer text-destructive">Logout</DropdownMenuItem>
+            <DropdownMenuItem className="cursor-pointer text-destructive gap-2" onClick={handleSignOut}>
+              <LogOut className="w-4 h-4" /> Déconnexion
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
