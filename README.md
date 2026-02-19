@@ -3,27 +3,37 @@
 
 Bienvenue dans ViralForge, votre studio de création assisté par IA pour TikTok.
 
-## 🚀 Liens de Production
+## 🛠 Prérequis Locaux (Avant de commencer)
 
-- **URL de l'App** : `https://studio-281106854-daf96.web.app`
-- **TikTok Redirect URI** : `https://studio-281106854-daf96.web.app/api/auth/tiktok/callback`
+Si vous développez sur un **Mac**, vous devez installer les outils de ligne de commande Apple. Ouvrez votre terminal et tapez :
+```bash
+xcode-select --install
+```
+
+Vous aurez également besoin de :
+1. **Node.js** (LTS recommandé)
+2. **Git** (pour envoyer votre code sur GitHub)
+3. **Firebase Tools** : `npm install -g firebase-tools`
 
 ---
 
-## 📦 Guide de Déploiement (Étape par Étape)
+## 🚀 Guide de Déploiement (Étape par Étape)
 
-### 1. Déploiement des Règles de Sécurité (CLI)
-Les règles Firestore définissent qui peut accéder à vos données. Elles doivent être déployées via votre terminal :
+### 1. Préparation de GitHub (GRATUIT)
+1. Créez un compte sur [GitHub](https://github.com).
+2. Créez un nouveau dépôt (Repository).
+3. Envoyez votre code sur GitHub. Cela permettra à Firebase de récupérer votre application.
+
+### 2. Déploiement des Règles de Sécurité (CLI)
+Les règles Firestore définissent qui peut accéder à vos données.
 1. Connectez-vous : `npx firebase login`
 2. Déployez les règles : `npx firebase deploy --only firestore`
 
-### 2. Déploiement de l'Application (App Hosting)
-C'est la méthode recommandée pour Next.js 15. **Note : GitHub est GRATUIT pour cet usage.**
-1. Créez un compte gratuit sur [GitHub](https://github.com) si vous n'en avez pas.
-2. Envoyez votre code sur un nouveau dépôt (public ou privé, les deux sont gratuits).
-3. Rendez-vous sur la [Console Firebase App Hosting](https://console.firebase.google.com/project/studio-281106854-daf96/apphosting).
-4. Cliquez sur **"Commencer"** et connectez votre dépôt GitHub.
-5. Firebase s'occupera du reste automatiquement !
+### 3. Déploiement de l'Application (App Hosting)
+C'est la méthode recommandée pour Next.js 15.
+1. Rendez-vous sur la [Console Firebase App Hosting](https://console.firebase.google.com/project/studio-281106854-daf96/apphosting).
+2. Cliquez sur **"Commencer"** et connectez votre dépôt GitHub.
+3. Firebase s'occupera du déploiement automatique à chaque modification !
 
 ---
 
@@ -32,3 +42,4 @@ C'est la méthode recommandée pour Next.js 15. **Note : GitHub est GRATUIT pour
 - **Base de données** : Firestore
 - **IA** : Genkit (Google Gemini)
 - **Project ID** : `studio-281106854-daf96`
+- **URL de l'App** : `https://studio-281106854-daf96.web.app`
