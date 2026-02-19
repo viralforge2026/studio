@@ -12,6 +12,7 @@ import {z} from 'genkit';
 
 const GenerateOptimizedTikTokScriptInputSchema = z.object({
   videoIdea: z.string().describe('The core idea or topic for the TikTok video.'),
+  language: z.string().optional().default('French').describe('The language in which the script should be generated.'),
 });
 export type GenerateOptimizedTikTokScriptInput = z.infer<typeof GenerateOptimizedTikTokScriptInputSchema>;
 
@@ -36,6 +37,8 @@ const prompt = ai.definePrompt({
   input: {schema: GenerateOptimizedTikTokScriptInputSchema},
   output: {schema: GenerateOptimizedTikTokScriptOutputSchema},
   prompt: `You are an expert TikTok content strategist. Your goal is to generate a highly engaging and structured TikTok script based on the provided video idea.
+
+IMPORTANT: Your entire response (all versions of the script and the analysis) MUST be written in {{{language}}}.
 
 The script should include a clear hook, problem, solution, social proof, and a call to action. You need to provide two versions of the script: one that feels native to TikTok's organic content style, and another optimized for sales.
 

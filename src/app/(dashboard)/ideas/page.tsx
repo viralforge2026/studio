@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -26,11 +25,24 @@ export default function IdeasPage() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<GenerateViralVideoIdeasOutput | null>(null);
 
+  const getLanguageName = (code: string) => {
+    switch (code) {
+      case 'FR': return 'French';
+      case 'EN': return 'English';
+      case 'ES': return 'Spanish';
+      default: return 'French';
+    }
+  };
+
   async function handleGenerate() {
     if (!niche || !objective) return;
     setLoading(true);
     try {
-      const output = await generateViralVideoIdeas({ niche, objective });
+      const output = await generateViralVideoIdeas({ 
+        niche, 
+        objective, 
+        language: getLanguageName(language) 
+      });
       setResult(output);
     } catch (error) {
       console.error(error);

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -25,16 +24,28 @@ import { useLanguage } from "@/components/LanguageContext";
 import { cn } from "@/lib/utils";
 
 export default function ScriptsPage() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [videoIdea, setVideoIdea] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<GenerateOptimizedTikTokScriptOutput | null>(null);
+
+  const getLanguageName = (code: string) => {
+    switch (code) {
+      case 'FR': return 'French';
+      case 'EN': return 'English';
+      case 'ES': return 'Spanish';
+      default: return 'French';
+    }
+  };
 
   async function handleGenerate() {
     if (!videoIdea) return;
     setLoading(true);
     try {
-      const output = await generateOptimizedTikTokScript({ videoIdea });
+      const output = await generateOptimizedTikTokScript({ 
+        videoIdea, 
+        language: getLanguageName(language) 
+      });
       setResult(output);
     } catch (error) {
       console.error(error);

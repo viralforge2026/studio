@@ -21,6 +21,7 @@ const GenerateViralVideoIdeasInputSchema = z.object({
     .describe(
       'The objective for the video ideas (e.g., increase engagement, drive sales to TikTok Shop, gain followers, promote a new product).'
     ),
+  language: z.string().optional().default('French').describe('The language in which the ideas should be generated.'),
 });
 export type GenerateViralVideoIdeasInput = z.infer<
   typeof GenerateViralVideoIdeasInputSchema
@@ -59,6 +60,8 @@ const prompt = ai.definePrompt({
   output: {schema: GenerateViralVideoIdeasOutputSchema},
   prompt: `You are an expert TikTok content strategist specialized in creating viral video ideas.
 Your goal is to generate compelling TikTok video ideas tailored to a creator's niche and objective.
+
+IMPORTANT: Your entire response (titles and descriptions) MUST be written in {{{language}}}.
 
 Generate a list of video ideas that have high potential for virality, engagement, and retention on TikTok.
 For each idea, provide a catchy title, a brief description, and a virality score from 1 (low potential) to 10 (high potential).
