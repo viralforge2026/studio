@@ -1,9 +1,7 @@
-
 # dependencies
 /node_modules
 /.pnp
 .pnp.js
-/package-lock.json
 
 # testing
 /coverage
@@ -26,7 +24,6 @@ yarn-error.log*
 
 # local env files
 .env*.local
-.env
 
 # vercel
 .vercel
@@ -39,6 +36,4 @@ next-env.d.ts
 .firebase/
 firebase-debug.log*
 firestore-debug.log*
-pubsub-debug.log*
 ui-debug.log*
-firebase-export*
