@@ -15,6 +15,7 @@ const ScanTikTokTrendsInputSchema = z.object({
   preferences: z
     .string()
     .describe("The user's content preferences or specific topics they are interested in."),
+  language: z.string().optional().default('French').describe('The language in which the recommendations should be generated.'),
   accountData: z
     .object({
       followers: z.number().optional().describe('Number of followers on TikTok.'),
@@ -61,6 +62,8 @@ const scanTikTokTrendsPrompt = ai.definePrompt({
   output: { schema: ScanTikTokTrendsOutputSchema },
   prompt: `You are an expert TikTok trend analyst for ViralForge. Your goal is to help TikTok creators by identifying current trends and providing personalized content recommendations.
 
+IMPORTANT: Your entire response (hashtags, sound names, and recommendations) MUST be written in {{{language}}}.
+
 Analyze the provided user information:
 User Niche: {{{niche}}}
 User Preferences: {{{preferences}}}
@@ -78,8 +81,7 @@ User TikTok Account Data:
 
 Based on this information, identify currently trending TikTok hashtags and sounds. Then, generate personalized content recommendations that align with the user's niche and preferences, leveraging these trends.
 
-Provide your response in a structured JSON format as described by the output schema.
-`,
+Provide your response in a structured JSON format as described by the output schema.`,
 });
 
 const scanTikTokTrendsFlow = ai.defineFlow(

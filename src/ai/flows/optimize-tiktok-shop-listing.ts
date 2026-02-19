@@ -22,6 +22,7 @@ const OptimizeTikTokShopListingInputSchema = z.object({
     .array(z.string())
     .optional()
     .describe('Optional existing keywords associated with the product.'),
+  language: z.string().optional().default('French').describe('The language in which the optimized content should be generated.'),
 });
 export type OptimizeTikTokShopListingInput = z.infer<
   typeof OptimizeTikTokShopListingInputSchema
@@ -61,6 +62,9 @@ const prompt = ai.definePrompt({
   output: {schema: OptimizeTikTokShopListingOutputSchema},
   prompt: `You are an expert TikTok Shop marketer and copywriter.
 Your task is to optimize a product listing for TikTok Shop based on the provided details.
+
+IMPORTANT: Your entire response (descriptions, scripts, keywords, suggestions) MUST be written in {{{language}}}.
+
 Generate an SEO-friendly product description, a very short product description, a live stream script, relevant keywords, product bundle suggestions, and FOMO statements.
 
 Product Name: {{{productName}}}
