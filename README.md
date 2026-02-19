@@ -21,15 +21,15 @@ Vous aurez également besoin de :
 
 ### 1. Préparation de GitHub (GRATUIT)
 1. Créez un compte sur [GitHub](https://github.com).
-2. Créez un nouveau dépôt (Repository) vide.
+2. Créez un nouveau dépôt (Repository) vide nommé `viralforge`.
 3. Dans votre terminal, à la racine du projet, lancez ces commandes :
 ```bash
 git init
 git add .
 git commit -m "Initial commit"
-# Suivez ensuite les instructions de GitHub pour lier votre dépôt distant :
-# git remote add origin <URL_DE_VOTRE_DEPOT>
-# git push -u origin main
+git remote add origin https://github.com/viralforge2026/viralforge.git
+git branch -M main
+git push -u origin main
 ```
 
 ### 2. Déploiement des Règles de Sécurité (CLI)
@@ -40,7 +40,7 @@ Les règles Firestore définissent qui peut accéder à vos données.
 ### 3. Déploiement de l'Application (App Hosting)
 C'est la méthode recommandée pour Next.js 15.
 1. Rendez-vous sur la [Console Firebase App Hosting](https://console.firebase.google.com/project/studio-281106854-daf96/apphosting).
-2. Cliquez sur **"Commencer"** et connectez votre dépôt GitHub.
+2. Cliquez sur **"Commencer"** et connectez votre dépôt GitHub `viralforge2026/viralforge`.
 3. Firebase s'occupera du déploiement automatique à chaque modification !
 
 ---
