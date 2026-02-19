@@ -12,7 +12,7 @@ xcode-select --install
 
 Vous aurez également besoin de :
 1. **Node.js** (LTS recommandé)
-2. **Git** (pour envoyer votre code sur GitHub)
+2. **Git** (Gratuit, pour envoyer votre code sur GitHub)
 3. **Firebase Tools** : `npm install -g firebase-tools`
 
 ---
@@ -21,8 +21,16 @@ Vous aurez également besoin de :
 
 ### 1. Préparation de GitHub (GRATUIT)
 1. Créez un compte sur [GitHub](https://github.com).
-2. Créez un nouveau dépôt (Repository).
-3. Envoyez votre code sur GitHub. Cela permettra à Firebase de récupérer votre application.
+2. Créez un nouveau dépôt (Repository) vide.
+3. Dans votre terminal, à la racine du projet, lancez ces commandes :
+```bash
+git init
+git add .
+git commit -m "Initial commit"
+# Suivez ensuite les instructions de GitHub pour lier votre dépôt distant :
+# git remote add origin <URL_DE_VOTRE_DEPOT>
+# git push -u origin main
+```
 
 ### 2. Déploiement des Règles de Sécurité (CLI)
 Les règles Firestore définissent qui peut accéder à vos données.
