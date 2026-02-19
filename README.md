@@ -30,6 +30,7 @@ git remote add origin https://github.com/viralforge2026/viralforge.git
 git branch -M main
 git push -u origin main
 ```
+*Note : Utilisez `git remote -v` pour vérifier l'adresse de votre dépôt.*
 
 ### 2. Déploiement des Règles de Sécurité (CLI)
 Les règles Firestore définissent qui peut accéder à vos données.
